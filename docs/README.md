@@ -23,8 +23,8 @@ the standalone mirror `docxology/bond-the_man_with_the_golden_gun`.
 | What is this package and how do I run it? | [`../README.md`](../README.md) |
 | What are the package-wide rules and the layer contract? | [`../AGENTS.md`](../AGENTS.md) |
 | What work is left? | [`../TODO.md`](../TODO.md) |
-| What are the results, and where do the numbers come from? | [`../manuscript/`](../manuscript/) — every metric is token-injected from `manuscript_variables.py` plus `config.yaml` |
-| How do I edit the manuscript safely? | [`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) and [`../manuscript/SYNTAX.md`](../manuscript/SYNTAX.md) |
+| What are the results, and where do the numbers come from? | [`manuscript/`](manuscript/) — every metric is token-injected from `manuscript_variables.py` plus `config.yaml` |
+| How do I edit the manuscript safely? | [`manuscript/AGENTS.md`](manuscript/AGENTS.md) and [`manuscript/SYNTAX.md`](manuscript/SYNTAX.md) |
 | How do I write a test here? | [`../tests/README.md`](../tests/README.md) |
 | Fork / standalone contract | [`../STANDALONE.md`](../STANDALONE.md) |
 

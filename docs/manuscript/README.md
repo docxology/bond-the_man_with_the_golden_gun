@@ -4,7 +4,7 @@ type: "manuscript_guide"
 version: "0.1.0"
 ---
 
-# Manuscript (`manuscript/`)
+# Manuscript (`docs/manuscript/`)
 
 Numbered prose sections (`[0-9]*.md`) drive the film's mission dossier. Every
 `{{TOKEN}}` metric is hydrated from `config.yaml` plus the deterministic

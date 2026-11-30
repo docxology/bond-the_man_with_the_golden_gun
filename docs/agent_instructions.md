@@ -24,7 +24,7 @@ copy is the local-only tree.
    lives in `src/`. A script that computes something is a defect.
 6. **The core stays pure.** The six domain modules import only the standard
    library and never `bond_api`. `mission.py` is the single adapter.
-7. **Metrics are injected, never typed.** Any number in `manuscript/` must be a
+7. **Metrics are injected, never typed.** Any number in `docs/manuscript/` must be a
    token produced by `manuscript_variables.generate_variables()`.
 
 ## Before you start
@@ -70,7 +70,7 @@ break, so establish the baseline first.
 2. Register it in the `FIGURES` tuple and the `_GENERATORS` map.
 3. Declare it in a manuscript section as
    `![caption](../output/figures/<name>.png){#fig:<label>}`.
-4. Add it to the figure table in `../manuscript/README.md`.
+4. Add it to the figure table in `manuscript/README.md`.
 
 The test suite binds these in both directions: a registered figure that no
 section declares fails, and a section that declares an unregistered figure

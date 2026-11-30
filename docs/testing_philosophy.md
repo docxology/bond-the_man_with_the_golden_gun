@@ -114,7 +114,7 @@ route, so the test asserting it raises is protecting a result, not a signature.
 ## Coverage: what the number does and does not mean
 
 The gate is **90% line and branch** on `src/`, enforced by
-`pytest --cov-fail-under` and mirrored in `manuscript/config.yaml` as
+`pytest --cov-fail-under` and mirrored in `docs/manuscript/config.yaml` as
 `gates.coverage_fail_under` (which is where the manuscript reads it from, so no
 document quotes a threshold by hand). The suite currently sits above that gate;
 the live measurement is recorded in

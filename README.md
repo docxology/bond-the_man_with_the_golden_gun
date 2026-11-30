@@ -59,7 +59,7 @@ Six pure domain modules (standard library only — no `bond_api`, no
 | `duel_scheduler.py` | The appointment book as half-open intervals: conflict detection, weighted-interval-scheduling maximum bounty, earliest-finish maximum count, and `active_at` |
 | `deadline_scheduler.py` | Unit-time bounty contracts with deadlines: one matroid greedy with a path-compressed union–find slot lookup, viewed as both a maximum profit and a slot assignment |
 | `mission.py` | The **only** module importing `bond_api`: implements the frozen `MissionProvider` and registers the film's gadgets |
-| `manuscript_variables.py` | Token hydration from `manuscript/config.yaml` plus live domain calls, and the config-versus-code cross-check that raises on drift (including on a declared key it cannot verify) |
+| `manuscript_variables.py` | Token hydration from `docs/manuscript/config.yaml` plus live domain calls, and the config-versus-code cross-check that raises on drift (including on a declared key it cannot verify) |
 | `declarations.py` | Recomputes every claim in `data/claim_ledger.yaml` and every declaration in `experiment_plan.yaml` / `domain_profile.yaml` from the models, and raises on disagreement |
 | `figures.py` | The four deterministic concept figures and the `FIGURES` registry binding them to the manuscript |
 | `mission_cli.py` | Renders one lifecycle phase (or all five) as deterministic JSON |
@@ -95,7 +95,7 @@ src/the_man_with_the_golden_gun/
   figures.py               deterministic matplotlib concept figures + registry
   mission_cli.py           phase rendering for the CLI wrappers
 scripts/                   thin per-phase CLIs + preflight/artifacts/manuscript
-manuscript/                config.yaml, references.bib, numbered token sections
+docs/manuscript/                config.yaml, references.bib, numbered token sections
 docs/                      architecture, testing philosophy, agent instructions
 tests/                     zero-mock real-data suite
 ```
@@ -117,10 +117,10 @@ Everything written under `output/` is git-ignored and regenerable.
 
 Every quantitative result — field yield, daily energy, escape routes, cut
 walls, both duel schedules, deadline profit — is stated in
-[`manuscript/03_results.md`](manuscript/03_results.md), and every number there
+[`docs/manuscript/03_results.md`](docs/manuscript/03_results.md), and every number there
 is a token injected from `manuscript_variables.py` rather than typed by hand.
 The complete metric register is
-[`manuscript/08_appendix.md`](manuscript/08_appendix.md). No result is
+[`docs/manuscript/08_appendix.md`](docs/manuscript/08_appendix.md). No result is
 duplicated into this README, deliberately: a second copy would drift.
 
 ## Gates
@@ -148,7 +148,7 @@ gate rather than the measurement so it cannot go stale.
 | [`docs/architecture.md`](docs/architecture.md) | Structure of `src/` and the frozen protocol surface |
 | [`docs/testing_philosophy.md`](docs/testing_philosophy.md) | Why the suite is zero-mock, real-data, deterministic |
 | [`docs/agent_instructions.md`](docs/agent_instructions.md) | Read-first constraints and the gate checklist |
-| [`manuscript/`](manuscript/) | The mission dossier: methods, results, setup, reproducibility, scope |
+| [`docs/manuscript/`](docs/manuscript/) | The mission dossier: methods, results, setup, reproducibility, scope |
 | [`STANDALONE.md`](STANDALONE.md) | The fork/standalone contract inherited from the exemplar |
 
 ## License

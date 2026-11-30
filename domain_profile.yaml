@@ -6,7 +6,7 @@
 # `artifact_expectations.script_artifacts` (must equal the data artifacts plus
 # the `figures.FIGURES` registry, in order), `protocol.adapter` (must name an
 # existing adapter file), and `review_gates.coverage_min_line_branch` (must
-# equal `manuscript/config.yaml` gates.coverage_fail_under). An unknown
+# equal `docs/manuscript/config.yaml` gates.coverage_fail_under). An unknown
 # top-level key raises. Enforced by `declarations.verify_domain_profile()` from
 # `tests/test_declarations.py`.
 #

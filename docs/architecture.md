@@ -188,7 +188,7 @@ sort-keyed JSON dump, so provenance changes if and only if the inputs change.
 **`manuscript_variables.py`** turns config plus live domain calls into the
 `{TOKEN}` map. Two things make it more than a formatter: `generate_variables()`
 calls the real solvers rather than reading stored numbers, and
-`verify_declared_experiment()` recomputes every value `manuscript/config.yaml`
+`verify_declared_experiment()` recomputes every value `docs/manuscript/config.yaml`
 restates and raises on disagreement — so a stale config fails the build. The
 check is exhaustive by construction: it enumerates the leaf keys present in the
 `experiment` block and raises on any key it has no recomputation for.
@@ -235,7 +235,7 @@ Every script is argv forwarding plus I/O. None contains domain logic.
 ## Data flow, end to end
 
 ```
-manuscript/config.yaml ─┐
+docs/manuscript/config.yaml ─┐
 data/claim_ledger.yaml ─┼─► verify_declared_experiment()  ── raises on drift
 domain core ────────────┘   (+ verify_claim_ledger)
         │

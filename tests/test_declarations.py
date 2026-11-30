@@ -196,7 +196,7 @@ def test_src_readme_lists_every_module() -> None:
 
 
 def _coverage_gate() -> int:
-    config = yaml.safe_load((PACKAGE_ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((PACKAGE_ROOT / "docs/manuscript" / "config.yaml").read_text(encoding="utf-8"))
     return int(config["gates"]["coverage_fail_under"])
 
 

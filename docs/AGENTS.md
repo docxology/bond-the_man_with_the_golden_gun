@@ -19,7 +19,7 @@ live in [`../AGENTS.md`](../AGENTS.md); the operational read-first checklist is
 
 Deliberately **not** here:
 
-* Scientific results and their numbers — those belong in `manuscript/`, where
+* Scientific results and their numbers — those belong in `docs/manuscript/`, where
   every metric arrives through the token pipeline.
 * Package overview and quick start — `../README.md`.
 * Remaining work — `../TODO.md`.
@@ -53,9 +53,9 @@ stands. In practice that means:
 | Change | Update |
 | --- | --- |
 | New or renamed module in `src/` | `architecture.md` module section; `../README.md` layout block; `DOMAIN_MODULES` in `manuscript_variables.py` if it is a domain module |
-| New gate, or a gate's threshold changed | `testing_philosophy.md`; `agent_instructions.md` checklist; `gates` block in `manuscript/config.yaml` |
+| New gate, or a gate's threshold changed | `testing_philosophy.md`; `agent_instructions.md` checklist; `gates` block in `docs/manuscript/config.yaml` |
 | Change to `mission.py`'s public surface | `architecture.md` protocol table — and reconsider, because that surface is frozen and consumed across packages |
-| New figure | `figures.FIGURES` registry, `manuscript/README.md` figure table, and a `{#fig:...}` declaration in a section (the test suite enforces both directions) |
+| New figure | `figures.FIGURES` registry, `docs/manuscript/README.md` figure table, and a `{#fig:...}` declaration in a section (the test suite enforces both directions) |
 | Test count or coverage moved | `_generated/COUNTS.md`, from a real run |
 
 ## Verify before claiming done

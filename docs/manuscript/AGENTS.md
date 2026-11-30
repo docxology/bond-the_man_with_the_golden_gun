@@ -1,7 +1,7 @@
 # Manuscript editing rules — the_man_with_the_golden_gun (SOLEX)
 
 Agent directives for editing this package's manuscript. Package-level rules are
-in [`../AGENTS.md`](../AGENTS.md); this file covers manuscript-specific
+in [`../AGENTS.md`](../../AGENTS.md); this file covers manuscript-specific
 concerns. See also [`README.md`](README.md) (token and figure pipeline) and
 [`SYNTAX.md`](SYNTAX.md) (Pandoc conventions).
 

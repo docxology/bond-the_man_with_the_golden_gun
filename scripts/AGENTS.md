@@ -15,13 +15,13 @@ The reader's view is [README.md](README.md); the package-wide rules are in
    bootstrap makes the scripts robust to a different working directory, but the root is the documented
    route.
 4. **Write only under `output/`.** It is in `.gitignore` and regenerable; nothing generated may be
-   committed, and no script may write into `data/` or `manuscript/`.
+   committed, and no script may write into `data/` or `docs/manuscript/`.
 
 ## The generation script carries gates, not just output
 
 `z_generate_manuscript_variables.py` exits non-zero if any manuscript placeholder survives hydration,
 and while it runs it also executes `declarations.verify_claim_ledger()` (because
-`manuscript/config.yaml` declares `data/claim_ledger.yaml` as `experiment.data_ledger`). A green run
+`docs/manuscript/config.yaml` declares `data/claim_ledger.yaml` as `experiment.data_ledger`). A green run
 therefore says the tree resolved *and* the recorded claims still match the models. Treat a failure here
 as a real gate failure, not as a stale output file.
 

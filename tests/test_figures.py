@@ -23,7 +23,7 @@ _CITED_RE = re.compile(r"\[@fig:(?P<label>[A-Za-z0-9_]+)\]")
 
 
 def _manuscript_sections() -> list[Path]:
-    sections = sorted((PACKAGE_ROOT / "manuscript").glob("[0-9]*.md"))
+    sections = sorted((PACKAGE_ROOT / "docs/manuscript").glob("[0-9]*.md"))
     assert sections, "no numbered manuscript sections found — the scan set is empty"
     return sections
 

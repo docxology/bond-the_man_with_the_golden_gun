@@ -62,7 +62,7 @@ The orchestrator discovers the provider by slug
 
 ## Manuscript variables
 
-Metrics are **injected**, never hand-authored: `manuscript/config.yaml` plus
+Metrics are **injected**, never hand-authored: `docs/manuscript/config.yaml` plus
 live calls into the domain models, through
 `manuscript_variables.generate_variables()`. Run
 `scripts/z_generate_manuscript_variables.py`, which writes
@@ -168,7 +168,7 @@ fields because there is no Zenodo deposit and no archived release.
   import of `figures.py`.
 * Token generation raising a config mismatch: that is
   `verify_declared_experiment()` doing its job — a canonical fixture changed
-  without `manuscript/config.yaml` being updated to match.
+  without `docs/manuscript/config.yaml` being updated to match.
 
 ## See also
 

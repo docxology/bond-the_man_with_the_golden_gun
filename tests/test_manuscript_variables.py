@@ -185,7 +185,7 @@ def test_all_manuscript_tokens_are_generated() -> None:
 
 def test_canonical_section_set_is_present() -> None:
     """The dossier carries every canonical section, not just the ones with tokens."""
-    manuscript = PACKAGE_ROOT / "manuscript"
+    manuscript = PACKAGE_ROOT / "docs/manuscript"
     required = {
         "00_abstract.md",
         "01_introduction.md",

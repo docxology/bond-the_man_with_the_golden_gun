@@ -86,7 +86,7 @@ PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 #: live token gate: the numbered sections plus the Pandoc preamble, which also
 #: carries a ``{{TOKEN}}`` in its front matter.
 MANUSCRIPT_SOURCE_GLOBS: tuple[str, ...] = ("[0-9]*.md", "preamble.md")
-DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "manuscript" / "config.yaml"
+DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs/manuscript" / "config.yaml"
 
 #: Fixed build timestamp for byte-deterministic outputs (no wall-clock).
 DEFAULT_TIMESTAMP = "2026-08-04T00:00:00Z"
@@ -412,7 +412,7 @@ def manuscript_sources(source_dir: str | Path | None = None) -> list[Path]:
     ``preamble.md``'s ``{{BOND_TITLE}}`` survived unhydrated and ungated until
     an audit found it.
     """
-    src = Path(source_dir) if source_dir is not None else PACKAGE_ROOT / "manuscript"
+    src = Path(source_dir) if source_dir is not None else PACKAGE_ROOT / "docs/manuscript"
     found: dict[str, Path] = {}
     for pattern in MANUSCRIPT_SOURCE_GLOBS:
         for candidate in src.glob(pattern):

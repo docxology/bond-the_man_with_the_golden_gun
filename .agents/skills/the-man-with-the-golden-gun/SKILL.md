@@ -51,7 +51,7 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 - **Bottlenecks are not articulation points.** `mirror_gated_bottlenecks`
   separates a specific entry from a specific exit; `articulation_points` cuts
   the graph anywhere. Conflating them is the easiest wrong answer here.
-- **Config is verified, not decorative.** `manuscript/config.yaml`'s
+- **Config is verified, not decorative.** `docs/manuscript/config.yaml`'s
   `experiment` block is recomputed by `verify_declared_experiment()`; changing
   a canonical fixture without updating the config raises at token generation.
 - **No mocks.** Real data + computation only; deterministic known vectors.

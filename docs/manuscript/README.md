@@ -19,6 +19,19 @@ other source), then the numbered set: `00_abstract`, `01_introduction`,
 `06_reproducibility`, `07_scope_and_related_work`, `08_appendix`,
 `99_references`. Inputs live in `config.yaml` and `references.bib`.
 
+| File | Title |
+| --- | --- |
+| [`00_abstract.md`](00_abstract.md) | Abstract |
+| [`01_introduction.md`](01_introduction.md) | Introduction |
+| [`02_methodology.md`](02_methodology.md) | Methodology |
+| [`03_results.md`](03_results.md) | Results |
+| [`04_conclusion.md`](04_conclusion.md) | Conclusion |
+| [`05_experimental_setup.md`](05_experimental_setup.md) | Experimental Setup |
+| [`06_reproducibility.md`](06_reproducibility.md) | Reproducibility |
+| [`07_scope_and_related_work.md`](07_scope_and_related_work.md) | Scope and Related Work |
+| [`08_appendix.md`](08_appendix.md) | Appendix: Generated metric register |
+| [`99_references.md`](99_references.md) | References |
+
 ## Token pipeline
 
 1. `scripts/z_generate_manuscript_variables.py` calls `generate_variables()`,
@@ -58,3 +71,19 @@ Figures are rendered by `scripts/generate_artifacts.py` into the git-ignored
 is, and `tests/test_figures.py` binds it to the sections in both directions: a
 section may not cite an unregistered figure, and a registered figure may not go
 undeclared.
+
+## Render
+
+Render the hydrated sections to a PDF with Pandoc and XeLaTeX:
+
+```bash
+cd docs/manuscript
+pandoc --standalone --fail-if-warnings --pdf-engine=xelatex \
+  --metadata-file=config.yaml \
+  --citeproc --bibliography=references.bib \
+  [0-9][0-9]_*.md -o working-draft.pdf
+```
+
+Prerequisites: Pandoc with `--citeproc`, a XeLaTeX installation, plus
+`config.yaml` and `references.bib` in this directory. Output:
+`docs/manuscript/working-draft.pdf`.

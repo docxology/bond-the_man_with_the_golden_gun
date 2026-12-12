@@ -143,6 +143,7 @@ gate rather than the measurement so it cannot go stale.
 
 | Read | For |
 | --- | --- |
+| [`docs/README.md`](docs/README.md) | Documentation index for the package |
 | [`AGENTS.md`](AGENTS.md) | Package rules, layer contract, build/test/verify commands |
 | [`TODO.md`](TODO.md) | What is actually left to do |
 | [`docs/architecture.md`](docs/architecture.md) | Structure of `src/` and the frozen protocol surface |

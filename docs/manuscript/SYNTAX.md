@@ -9,11 +9,11 @@ Use BibTeX keys from `references.bib` in square brackets: `[@kleinberg_tardos]`
 
 ## Figures
 
-Markdown image line with an alt text, a relative path under `../output/figures/`,
+Markdown image line with an alt text, a relative path under `../../output/figures/`,
 and a crossref label:
 
 ```md
-![Thermal heat output versus DNI.](../output/figures/solex_yield.png){#fig:solex_yield}
+![Thermal heat output versus DNI.](../../output/figures/solex_yield.png){#fig:solex_yield}
 ```
 
 Reference in prose with `[@fig:solex_yield]`.

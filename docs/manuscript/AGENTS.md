@@ -48,10 +48,10 @@ Never hardcode a computed metric in prose — including counts ("six modules",
 ## Figure protocol
 
 Declare figures with a Pandoc-crossref label and a path under
-`../output/figures/`:
+`../../output/figures/`:
 
 ```md
-![Caption.](../output/figures/solex_yield.png){#fig:solex_yield}
+![Caption.](../../output/figures/solex_yield.png){#fig:solex_yield}
 ```
 
 Reference them in prose as `[@fig:solex_yield]`. The label must exist in the

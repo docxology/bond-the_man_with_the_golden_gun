@@ -27,14 +27,16 @@ coverage gate on `src/`.
 | Surface | Rule |
 | --- | --- |
 | `solar_concentration.py`, `solar_tracking.py`, `lair_topology.py`, `lair_flows.py`, `duel_scheduler.py`, `deadline_scheduler.py` | Pure domain core — standard library only, **no** `bond_api` and **no** `infrastructure` imports; importable standalone if the path dependency ever fails |
-| `mission.py` | The single adapter implementing the frozen `MissionProvider`; the only module in `src/` that imports `bond_api` |
-| `manuscript_variables.py`, `declarations.py`, `figures.py`, `mission_cli.py` | Presentation: token hydration, declared-fact verification (config, claim ledger, YAML overlays), deterministic figures, CLI output shaping |
+| `mission.py`, `mission_cli.py` | The two protocol-facing modules: `mission.py` implements the frozen `MissionProvider` and registers gadgets; `mission_cli.py` renders phase output through `bond_api.serialization`. These are the only modules in `src/` that import `bond_api` |
+| `manuscript_variables.py`, `declarations.py`, `figures.py` | Presentation: token hydration, declared-fact verification (config, claim ledger, YAML overlays), deterministic figures |
 | `scripts/` | Thin orchestrators — argv forwarding and I/O only; may import `src/` and `bond_api` |
 
 The orchestrator discovers the provider by slug
 (`the_man_with_the_golden_gun.mission.MissionProvider`) via
 `bond_api.discovery`. Gadgets are registered into the shared
-`bond_api.registry.GadgetRegistry`.
+`bond_api.registry.GadgetRegistry`. The six domain modules never import
+`bond_api`; `tests/test_mission.py` pins the allowed `src/` importers to
+`mission.py` and `mission_cli.py`.
 
 ## Domain concepts
 

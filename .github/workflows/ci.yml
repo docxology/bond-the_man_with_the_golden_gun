@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.12"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check out frozen bond-api dependency
+        uses: actions/checkout@v4
+        with:
+          repository: docxology/bond-api
+          ref: 8c5d346abb45bc11e685323f1efc45a7525438d4
+          path: bond-api
+
+      - name: Place bond-api at the pyproject sibling path
+        run: ln -s "$GITHUB_WORKSPACE/bond-api" "$GITHUB_WORKSPACE/../bond-api"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install Python and dependencies
+        run: |
+          uv python install 3.12
+          uv sync --python 3.12 --extra dev --locked
+
+      - name: Lint
+        run: uv run ruff check src/ scripts/ tests/
+
+      - name: Format check
+        run: uv run ruff format --check src/ scripts/ tests/
+
+      - name: Type check
+        run: uv run mypy src/ scripts/
+
+      - name: Test with coverage gate
+        run: uv run pytest tests/ --cov=src --cov-fail-under=90
+
+      - name: Protocol preflight
+        run: uv run python scripts/00_preflight.py
+
+      - name: Generate artifacts
+        run: uv run python scripts/generate_artifacts.py
+
+      - name: Resolve manuscript tokens
+        run: uv run python scripts/z_generate_manuscript_variables.py
+
+      - name: Check lineage mentions
+        run: |
+          count=$(rg -n "template[_]code_project" . --glob '!uv.lock' --glob '!.git/**' --glob '!.venv/**' --glob '!bond-api/**' | wc -l)
+          test "$count" -eq 2

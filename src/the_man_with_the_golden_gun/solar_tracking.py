@@ -138,9 +138,9 @@ def solar_azimuth_deg(
         return 180.0 if hour_angle_deg < 0 else 0.0
     cos_az = (math.sin(delta) - math.sin(phi) * math.sin(e)) / denominator
     az = math.degrees(math.acos(max(-1.0, min(1.0, cos_az))))
-    if hour_angle_deg < 0:  # morning: azimuth east of south
-        return 360.0 - az
-    return az
+    if hour_angle_deg < 0:  # morning: azimuth east of north
+        return az
+    return (360.0 - az) % 360.0
 
 
 def daylight_hours(latitude_deg: float, declination_deg: float) -> float:

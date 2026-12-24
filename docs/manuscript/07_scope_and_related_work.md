@@ -74,10 +74,10 @@ fail rather than warn.
 
 ## Position in the fleet
 
-SOLEX depends on exactly one fleet package, `bond-api`, and only through a
-single adapter module. The {{NUM_DOMAIN_MODULES}} domain modules import
-nothing outside the standard library, so the scientific core survives
-independently of the protocol. Both fleet integration points described in
+SOLEX depends on exactly one fleet package, `bond-api`, and only through two
+protocol-facing modules (`mission.py` and `mission_cli.py`). The
+{{NUM_DOMAIN_MODULES}} domain modules import nothing outside the standard
+library, so the scientific core survives independently of the protocol. Both fleet integration points described in
 earlier drafts have since landed — `bond-utilities` ships the provenance store
 and the coordinator reconciles this provider by slug — so what remains open is
 this package's own wiring, tracked as `E1` in `TODO.md` and requiring no change

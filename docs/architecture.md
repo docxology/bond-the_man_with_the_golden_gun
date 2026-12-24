@@ -9,17 +9,20 @@ test suite, see [`testing_philosophy.md`](testing_philosophy.md).
 
 There are three layers and one hard rule. The **domain core** is six pure
 modules that import nothing outside the Python standard library and know
-nothing about PROJECT BOND. The **adapter** is a single module, `mission.py`,
-which is the only file in `src/` that imports `bond_api`. The **presentation
-layer** — token hydration, figures, CLI output shaping — sits beside the
-adapter and depends on the core. The hard rule is that dependencies point
-inward only: if `bond_api` disappeared tomorrow, every domain module would
-still import, still compute, and still pass its tests.
+nothing about PROJECT BOND. The **protocol boundary** is two modules:
+`mission.py`, the adapter implementing the frozen `MissionProvider`, and
+`mission_cli.py`, which serializes phase output through `bond_api`. Those are
+the only two files in `src/` that import `bond_api`. The **presentation
+layer** — token hydration, declarations, figures — sits beside the adapter and
+depends on the core. The hard rule is that dependencies point inward only: if
+`bond_api` disappeared tomorrow, every domain module would still import, still
+compute, and still pass its tests.
 
 ```
 scripts/                     thin argv-forwarding orchestrators
    │
-   ├─► mission_cli.py ──► mission.py ──────────► bond_api  (the ONLY edge to the protocol)
+   ├─► mission_cli.py ────────────────────────► bond_api
+   ├─► mission.py ────────────────────────────► bond_api
    │                          │
    ├─► figures.py             │
    ├─► manuscript_variables.py│
@@ -215,7 +218,8 @@ the test suite binds it in both directions against the manuscript's
 `{#fig:...}` labels.
 
 **`mission_cli.py`** renders one lifecycle phase (or `all`) as deterministic
-JSON through `bond_api.serialization`. Exit `0` on success, `2` on an unknown
+JSON through `bond_api.serialization`, making it the second (and only other)
+`src/` module that imports `bond_api`. Exit `0` on success, `2` on an unknown
 phase.
 
 ## `scripts/` — thin orchestrators

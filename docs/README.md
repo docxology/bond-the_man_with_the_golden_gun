@@ -38,7 +38,8 @@ escape), and the assassin's contract book (weighted interval scheduling,
 earliest-finish greedy, and unit-time deadline scheduling).
 
 Six pure domain modules do the computation and import nothing beyond the Python
-standard library. One adapter, `mission.py`, exposes them through the frozen
-`bond-api` protocol — it is the only file in `src/` that imports `bond_api`, so
+standard library. The protocol boundary is `mission.py`, which implements the
+frozen `bond-api` `MissionProvider`, and `mission_cli.py`, which serializes
+phase output; those are the only two files in `src/` that import `bond_api`, so
 the scientific core stands alone. Start at
 [`architecture.md`](architecture.md).

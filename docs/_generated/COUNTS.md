@@ -5,15 +5,15 @@ gate run. Do not hand-edit the measured values, and do not restate them in any
 other document — every other file describes the *gate*, which is stable, rather
 than the measurement, which moves.
 
-Measured on Python 3.14.6 (darwin) with
+Measured on Python 3.15.2 (darwin) with
 `uv run pytest tests/ --cov=src --cov-fail-under=90`.
 
 | Metric | Value |
 | --- | --- |
-| Test count | 206 |
+| Test count | 210 |
 | Failures / errors / skips | 0 / 0 / 0 |
-| Statements (`src/`) | 1070 |
-| Branches (`src/`) | 338 |
+| Statements (`src/`) | 1080 |
+| Branches (`src/`) | 342 |
 | Line coverage (`src/`) | 100.00% |
 | Branch coverage (`src/`) | 100.00% |
 | Gate | `--cov-fail-under=90` (passing) |

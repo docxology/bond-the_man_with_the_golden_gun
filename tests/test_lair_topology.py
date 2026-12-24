@@ -100,3 +100,23 @@ def test_star_centre_is_articulation() -> None:
 def test_isolated_node_not_articulation() -> None:
     graph = build_lair_graph(["solo"], [])
     assert articulation_points(graph) == frozenset()
+
+
+def test_articulation_points_on_a_long_chain() -> None:
+    """Deep graphs must not hit Python's recursion limit."""
+    size = 10_000
+    rooms = [f"r{index}" for index in range(size)]
+    graph = build_lair_graph(rooms, [(rooms[i], rooms[i + 1]) for i in range(size - 1)])
+    arts = articulation_points(graph)
+    assert len(arts) == size - 2
+    assert "r0" not in arts
+    assert rooms[-1] not in arts
+    assert rooms[size // 2] in arts
+
+
+def test_articulation_points_across_disconnected_components() -> None:
+    graph = build_lair_graph(
+        ["a", "b", "c", "x", "y", "z"],
+        [("a", "b"), ("b", "c"), ("x", "y"), ("y", "z")],
+    )
+    assert articulation_points(graph) == frozenset({"b", "y"})

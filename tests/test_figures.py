@@ -86,8 +86,18 @@ def test_every_manuscript_figure_label_is_registered() -> None:
             label = match.group("label")
             assert label in registered, f"{section.name}: {label} is not in the FIGURES registry"
             expected = dict(FIGURES)[label]
-            assert match.group("path").endswith(expected), (
-                f"{section.name}: {label} points at {match.group('path')!r}, expected .../{expected}"
+            declared = match.group("path")
+            assert declared.endswith(expected), (
+                f"{section.name}: {label} points at {declared!r}, expected .../{expected}"
+            )
+            expected_target = (PACKAGE_ROOT / "output" / "figures" / expected).resolve()
+            source_target = (section.parent / declared).resolve()
+            hydrated_target = (PACKAGE_ROOT / "output" / "manuscript" / declared).resolve()
+            assert source_target == expected_target, (
+                f"{section.name}: {declared!r} resolves to {source_target}, not {expected_target}"
+            )
+            assert hydrated_target == expected_target, (
+                f"hydrated {section.name}: {declared!r} resolves to {hydrated_target}, not {expected_target}"
             )
         for match in _CITED_RE.finditer(text):
             assert match.group("label") in registered, f"{section.name}: cited unknown figure {match.group('label')}"

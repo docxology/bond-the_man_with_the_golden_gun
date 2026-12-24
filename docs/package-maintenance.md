@@ -11,6 +11,16 @@ Python compatibility `>=3.11`. This checkout selects Python 3.15 in [`.python-ve
   lockfile records the relative path. A different checkout at that
   path can supply different source bytes.
 
+## CI gates
+
+`.github/workflows/ci.yml` runs the documented gates on every push and pull
+request. Because the standalone repository cannot resolve `../bond-api` on its
+own, the workflow checks out `docxology/bond-api` at the pinned commit
+`8c5d346abb45bc11e685323f1efc45a7525438d4` and links it at the sibling path
+before `uv sync`. The full suite, coverage floor, lint, format, type checks,
+protocol preflight, artifact generation, token resolution and lineage check all
+run; no gate is deferred.
+
 ## Citation and release records
 
 The repository records package metadata in:

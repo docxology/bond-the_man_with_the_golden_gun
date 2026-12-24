@@ -17,7 +17,8 @@ Importable package logic under `src/the_man_with_the_golden_gun/`.
 | `mission_cli.py` | phase rendering for CLI wrappers | `bond_api` |
 
 Layer contract: the six domain modules are pure and standalone-importable;
-`mission.py` is the single `bond_api` adapter; `scripts/` stay thin.
+`mission.py` is the `bond_api` adapter, and `mission.py` plus `mission_cli.py`
+are the only `src/` modules that import `bond_api`; `scripts/` stay thin.
 
 This table is checked, not hand-maintained:
 `tests/test_declarations.py::test_src_readme_lists_every_module` fails if a

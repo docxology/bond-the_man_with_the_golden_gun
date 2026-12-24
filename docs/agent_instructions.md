@@ -23,7 +23,8 @@ copy is the local-only tree.
 5. **Thin orchestrators.** `scripts/` forwards argv and does I/O. Business logic
    lives in `src/`. A script that computes something is a defect.
 6. **The core stays pure.** The six domain modules import only the standard
-   library and never `bond_api`. `mission.py` is the single adapter.
+   library and never `bond_api`. `mission.py` is the adapter and `mission.py`
+   plus `mission_cli.py` are the only `src/` modules that import `bond_api`.
 7. **Metrics are injected, never typed.** Any number in `docs/manuscript/` must be a
    token produced by `manuscript_variables.generate_variables()`.
 
@@ -69,7 +70,7 @@ break, so establish the baseline first.
 1. Write the generator in `figures.py`.
 2. Register it in the `FIGURES` tuple and the `_GENERATORS` map.
 3. Declare it in a manuscript section as
-   `![caption](../output/figures/<name>.png){#fig:<label>}`.
+   `![caption](../../output/figures/<name>.png){#fig:<label>}`.
 4. Add it to the figure table in `manuscript/README.md`.
 
 The test suite binds these in both directions: a registered figure that no

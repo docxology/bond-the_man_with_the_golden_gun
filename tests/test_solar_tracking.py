@@ -59,10 +59,18 @@ def test_azimuth_conventions() -> None:
     decl = solar_declination_deg(172)
     # solar noon: sun due north when declination > latitude
     assert solar_azimuth_deg(8.0, decl, 74.55, 0.0) == pytest.approx(0.0, abs=1.0)
-    # morning azimuth east of south -> in (270, 360)
+    # Independent atan2 reference values at the canonical latitude and solstice.
     morning_elevation = solar_elevation_deg(8.0, decl, -45.0)
+    afternoon_elevation = solar_elevation_deg(8.0, decl, 45.0)
     morning_az = solar_azimuth_deg(8.0, decl, morning_elevation, -45.0)
-    assert 270.0 < morning_az < 360.0
+    afternoon_az = solar_azimuth_deg(8.0, decl, afternoon_elevation, 45.0)
+    assert morning_az == pytest.approx(64.91, abs=0.05)
+    assert afternoon_az == pytest.approx(295.09, abs=0.05)
+    # morning is east of north (0, 180), afternoon west of north (180, 360)
+    assert 0.0 < morning_az < 180.0
+    assert 180.0 < afternoon_az < 360.0
+    # mirror symmetry across the north-south axis
+    assert afternoon_az == pytest.approx((360.0 - morning_az) % 360.0, abs=1e-9)
     # degenerate denominator branch (elevation ~90°): sign of hour angle decides
     assert solar_azimuth_deg(8.0, decl, 90.0, 5.0) == 0.0
     assert solar_azimuth_deg(8.0, decl, 90.0, -5.0) == 180.0

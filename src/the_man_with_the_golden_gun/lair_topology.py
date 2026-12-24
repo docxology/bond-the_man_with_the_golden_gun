@@ -144,7 +144,7 @@ def reachable_rooms(graph: Adjacency, start: str) -> frozenset[str]:
 
 
 def articulation_points(graph: Adjacency) -> frozenset[str]:
-    """Rooms whose removal disconnects the funhouse (Tarjan cut vertices)."""
+    """Rooms whose removal disconnects the funhouse (iterative Tarjan)."""
     disc: dict[str, int] = {}
     low: dict[str, int] = {}
     parents: dict[str, str | None] = {}
@@ -152,28 +152,38 @@ def articulation_points(graph: Adjacency) -> frozenset[str]:
     is_art: set[str] = set()
     time = 0
 
-    def _dfs(node: str) -> None:
-        nonlocal time
-        disc[node] = low[node] = time
+    for root in sorted(graph):
+        if root in disc:
+            continue
+        parents[root] = None
+        disc[root] = low[root] = time
         time += 1
-        children[node] = 0
-        for neighbour in sorted(graph[node]):
-            if neighbour not in disc:
-                children[node] += 1
-                parents[neighbour] = node
-                _dfs(neighbour)
-                low[node] = min(low[node], low[neighbour])
-                if parents[node] is None and children[node] > 1:
+        children[root] = 0
+        stack: list[tuple[str, list[str], int]] = [(root, sorted(graph[root]), 0)]
+        while stack:
+            node, neighbours, index = stack[-1]
+            if index < len(neighbours):
+                neighbour = neighbours[index]
+                stack[-1] = (node, neighbours, index + 1)
+                if neighbour not in disc:
+                    children[node] += 1
+                    parents[neighbour] = node
+                    disc[neighbour] = low[neighbour] = time
+                    time += 1
+                    children[neighbour] = 0
+                    stack.append((neighbour, sorted(graph[neighbour]), 0))
+                elif neighbour != parents[node]:
+                    low[node] = min(low[node], disc[neighbour])
+            else:
+                stack.pop()
+                parent = parents[node]
+                if parent is not None:
+                    low[parent] = min(low[parent], low[node])
+                    if parents[parent] is not None and low[node] >= disc[parent]:
+                        is_art.add(parent)
+                elif children[node] > 1:
                     is_art.add(node)
-                if parents[node] is not None and low[neighbour] >= disc[node]:
-                    is_art.add(node)
-            elif neighbour != parents[node]:
-                low[node] = min(low[node], disc[neighbour])
 
-    for room in sorted(graph):
-        if room not in disc:
-            parents[room] = None
-            _dfs(room)
     return frozenset(is_art)
 
 

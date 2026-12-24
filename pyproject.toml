@@ -67,6 +67,15 @@ exclude_lines = [
     "raise NotImplementedError",
 ]
 
+[tool.ruff]
+# Authored and formatted at 120 columns with the repository's historical lint
+# set; state both here so a ruff upgrade cannot silently change the gate.
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
 [tool.mypy]
 # Project-local mypy settings (the monorepo root config has no mypy_path for
 # this package's src/ layout). Mirrors the root gates: strict-ish typing,

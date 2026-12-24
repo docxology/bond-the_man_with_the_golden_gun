@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import ast
+from pathlib import Path
+
 import pytest
 
 from bond_api.protocol import (
@@ -158,3 +161,31 @@ def test_run_domain_shape() -> None:
     assert domain["flows"]["num_disjoint_routes"] == 3
     assert domain["deadline"]["max_profit"] == 18.0
     assert domain["deadline"]["selected_jobs"] == ["E", "C", "B"]
+
+
+def _bond_api_importers(src_dir: Path) -> set[str]:
+    importers: set[str] = set()
+    for path in sorted(src_dir.glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                if any(alias.name == "bond_api" or alias.name.startswith("bond_api.") for alias in node.names):
+                    importers.add(path.name)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                if node.module == "bond_api" or node.module.startswith("bond_api."):
+                    importers.add(path.name)
+    return importers
+
+
+def test_only_protocol_modules_import_bond_api() -> None:
+    """Pin the `src/` boundary: the six domain modules must stay stdlib-only."""
+    src_dir = Path(__file__).resolve().parents[1] / "src" / "the_man_with_the_golden_gun"
+    importers = _bond_api_importers(src_dir)
+    assert importers == {"mission.py", "mission_cli.py"}
+
+
+def test_bond_api_import_scanner_catches_a_planted_import(tmp_path: Path) -> None:
+    """Positive control for the layer-contract scanner."""
+    (tmp_path / "clean.py").write_text("import math\n", encoding="utf-8")
+    (tmp_path / "bad.py").write_text("from bond_api.protocol import ReconRequest\n", encoding="utf-8")
+    assert _bond_api_importers(tmp_path) == {"bad.py"}

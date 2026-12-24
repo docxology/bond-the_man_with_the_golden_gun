@@ -9,7 +9,7 @@ field (total aperture {{SOLEX_FIELD_AREA}} m²) delivers
 thermal output of **{{SOLEX_HEAT_KW}} kW** at a concentration ratio of
 **{{SOLEX_CONCENTRATION}}×**.
 
-![Thermal heat output versus direct normal irradiance for the canonical SOLEX field.](../output/figures/solex_yield.png){#fig:solex_yield}
+![Thermal heat output versus direct normal irradiance for the canonical SOLEX field.](../../output/figures/solex_yield.png){#fig:solex_yield}
 
 Offered the same {{SOLEX_NUM_MIRRORS}} mirrors under an area budget of
 {{SOLEX_BUDGET_M2}} m², the greedy allocator installs
@@ -30,7 +30,7 @@ solar noon. The daily extraterrestrial insolation on a horizontal plane is
 to a clear-sky resource of {{SOLAR_CLEAR_SKY_KWH_M2}} kWh/m², which the field
 concentrates into **{{SOLAR_FIELD_DAILY_KWH}} kWh/day** of thermal energy.
 
-![Clear-sky horizontal beam flux across the canonical SOLEX day.](../output/figures/solex_daily.png){#fig:solex_daily}
+![Clear-sky horizontal beam flux across the canonical SOLEX day.](../../output/figures/solex_daily.png){#fig:solex_daily}
 
 ### Sensitivity and uncertainty of the daily yield
 
@@ -85,7 +85,7 @@ rooms that stand between the entry and the exit. A defender garrisoning
 articulation points would spend part of the effort guarding rooms the escaping
 agent never enters.
 
-![SOLEX funhouse lair graph with the escape route and bottleneck rooms highlighted.](../output/figures/lair_topology.png){#fig:lair_topology}
+![SOLEX funhouse lair graph with the escape route and bottleneck rooms highlighted.](../../output/figures/lair_topology.png){#fig:lair_topology}
 
 ## Lair flow analysis
 
@@ -119,7 +119,7 @@ more valuable contract that overlaps it. Choosing the greedy because it is
 simpler would cost bounty here, which is why the exact dynamic program is the
 solver wired into the mission outcome.
 
-![SOLEX bounty appointment book with the maximum-bounty selection filled.](../output/figures/duel_schedule.png){#fig:duel_schedule}
+![SOLEX bounty appointment book with the maximum-bounty selection filled.](../../output/figures/duel_schedule.png){#fig:duel_schedule}
 
 ## Deadline bounty scheduling
 

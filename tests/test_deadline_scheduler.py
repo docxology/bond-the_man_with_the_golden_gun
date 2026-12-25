@@ -109,3 +109,17 @@ def test_over_subscribed_book_rejects_the_cheapest_work() -> None:
     profits = sorted(job.profit for job in SOLEX_DEADLINE_JOBS)
     assert sum(job.profit for job in SOLEX_DEADLINE_JOBS if job.id in dropped) == sum(profits[:2])
     assert total == sum(profits[2:])
+
+
+def test_long_descending_deadline_chain_does_not_recurse() -> None:
+    """A deep occupied-slot chain must not trigger RecursionError in find()."""
+    count = 1500
+    jobs = [DeadlineJob(id=f"j{i}", deadline=count - i, profit=100000.0 - i) for i in range(count)]
+    jobs.append(DeadlineJob(id="late", deadline=count, profit=0.5))
+
+    total, selected = max_profit_with_deadlines(tuple(jobs))
+
+    expected_profit = sum(100000.0 - i for i in range(count))
+    assert total == expected_profit
+    assert len(selected) == count
+    assert "late" not in selected

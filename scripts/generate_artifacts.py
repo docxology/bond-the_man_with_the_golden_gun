@@ -2,7 +2,7 @@
 """SOLEX artifact generation: run the domain solvers and render the figures.
 
 Writes ``output/data/solex_outcome.json`` (deterministic mission outcome) and
-the three concept figures under ``output/figures/``. ``output/`` is
+the four concept figures under ``output/figures/``. ``output/`` is
 git-ignored because every artifact here is regenerable.
 """
 

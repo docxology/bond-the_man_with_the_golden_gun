@@ -79,9 +79,14 @@ class _SlotUnionFind:
     def find(self, x: int) -> int:
         if x <= 0:
             return 0
-        if self._parent[x] != x:
-            self._parent[x] = self.find(self._parent[x])
-        return self._parent[x]
+        root = x
+        while self._parent[root] != root:
+            root = self._parent[root]
+        while self._parent[x] != x:
+            parent = self._parent[x]
+            self._parent[x] = root
+            x = parent
+        return root
 
     def occupy(self, slot: int) -> None:
         self._parent[slot] = self.find(slot - 1)

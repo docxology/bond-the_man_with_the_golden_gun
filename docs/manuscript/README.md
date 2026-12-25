@@ -74,16 +74,20 @@ undeclared.
 
 ## Render
 
-Render the hydrated sections to a PDF with Pandoc and XeLaTeX:
+Render the hydrated sections to a PDF with Pandoc, `pandoc-crossref`, and
+XeLaTeX. Run the token generator first so `output/manuscript/` contains no raw
+`{{TOKEN}}` placeholders:
 
 ```bash
-cd docs/manuscript
+uv run python scripts/z_generate_manuscript_variables.py
+cd output/manuscript
 pandoc --standalone --fail-if-warnings --pdf-engine=xelatex \
-  --metadata-file=config.yaml \
-  --citeproc --bibliography=references.bib \
-  [0-9][0-9]_*.md -o working-draft.pdf
+  --filter pandoc-crossref --citeproc \
+  --bibliography=../../docs/manuscript/references.bib \
+  preamble.md [0-9][0-9]_*.md -o working-draft.pdf
 ```
 
-Prerequisites: Pandoc with `--citeproc`, a XeLaTeX installation, plus
-`config.yaml` and `references.bib` in this directory. Output:
-`docs/manuscript/working-draft.pdf`.
+Prerequisites: Pandoc with `--citeproc`, `pandoc-crossref`, and a XeLaTeX
+installation. The `preamble.md` metadata (title, author, geometry) and the
+cross-reference filter are required for figure references to resolve. Output:
+`output/manuscript/working-draft.pdf` (inside the git-ignored `output/` tree).

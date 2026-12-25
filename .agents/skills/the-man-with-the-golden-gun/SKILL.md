@@ -17,9 +17,12 @@ of `projects/working/bond/the_man_with_the_golden_gun/`. Mission codename SOLEX
 
 - Working inside the SOLEX package: running scripts, editing the domain core,
   regenerating artifacts, or driving the mission lifecycle.
-- Modifying the frozen protocol adapter (`src/the_man_with_the_golden_gun/mission.py`).
-- Verifying the package's contracts: layer boundaries (pure domain core vs
-  single `bond_api` adapter), deterministic tests, ≥90% coverage, frozen protocol.
+- Modifying the frozen protocol-facing modules:
+  `src/the_man_with_the_golden_gun/mission.py` and
+  `src/the_man_with_the_golden_gun/mission_cli.py`.
+- Verifying the package's contracts: layer boundaries (pure domain core vs the
+  two `bond_api`-facing modules), deterministic tests, ≥90% coverage, frozen
+  protocol.
 
 ## Quick Reference
 
@@ -45,7 +48,8 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 ## Pitfalls
 
 - **Frozen protocol.** implement the frozen `bond-api` `MissionProvider`; do
-  not invent new types. `mission.py` is the only module importing `bond_api`.
+  not invent new types. `mission.py` and `mission_cli.py` are the two `src/`
+  modules that import `bond_api`.
 - **Pure domain core stays standalone.** Do not import `bond_api` (or
   `infrastructure`) inside any of the six domain modules listed above.
 - **Bottlenecks are not articulation points.** `mirror_gated_bottlenecks`

@@ -59,5 +59,7 @@ jobs:
 
       - name: Check lineage mentions
         run: |
-          count=$(rg -n "template[_]code_project" . --glob '!uv.lock' --glob '!.git/**' --glob '!.venv/**' --glob '!bond-api/**' | wc -l)
+          count=$(grep -rn "template[_]code_project" . \
+            --exclude-dir=.git --exclude-dir=.venv --exclude-dir=bond-api \
+            --exclude-dir=output --exclude=uv.lock | wc -l)
           test "$count" -eq 2

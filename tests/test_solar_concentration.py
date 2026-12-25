@@ -51,7 +51,15 @@ def test_mirror_optical_power_validation() -> None:
     with pytest.raises(ValueError):
         mirror_optical_power(0.0, m)
     with pytest.raises(ValueError):
-        mirror_optical_power(1000.0, m, incidence_factor=0.0)
+        mirror_optical_power(1000.0, m, incidence_factor=-0.1)
+    with pytest.raises(ValueError):
+        mirror_optical_power(1000.0, m, incidence_factor=1.1)
+
+
+def test_zero_incidence_factor_gives_zero_power() -> None:
+    m = Mirror(id="a", area_m2=2.0, reflectivity=0.5)
+    assert mirror_optical_power(1000.0, m, incidence_factor=0.0) == 0.0
+    assert field_optical_power(SOLEX_FIELD, SOLEX_DNI, incidence_factor=0.0) == 0.0
 
 
 def test_field_optical_power_sum() -> None:

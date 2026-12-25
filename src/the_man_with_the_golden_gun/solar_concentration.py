@@ -89,10 +89,10 @@ def mirror_optical_power(
         incidence_factor: Cosine/incidence loss in [0, 1] (default 1.0).
 
     Raises:
-        ValueError: if ``dni`` or ``incidence_factor`` is non-positive.
+        ValueError: if ``dni`` is non-positive or ``incidence_factor`` is outside [0, 1].
     """
     _require(dni > 0, "dni must be positive")
-    _require(incidence_factor > 0, "incidence_factor must be positive")
+    _require(0.0 <= incidence_factor <= 1.0, "incidence_factor must be in [0, 1]")
     return dni * mirror.area_m2 * mirror.reflectivity * incidence_factor
 
 

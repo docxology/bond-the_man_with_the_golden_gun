@@ -91,3 +91,7 @@ Prerequisites: Pandoc with `--citeproc`, `pandoc-crossref`, and a XeLaTeX
 installation. The `preamble.md` metadata (title, author, geometry) and the
 cross-reference filter are required for figure references to resolve. Output:
 `output/manuscript/working-draft.pdf` (inside the git-ignored `output/` tree).
+
+## Standard record
+
+`standard_record/` contains the placeholder-free reading-order summary required by the docxology public-repository standard and listed in `config.yaml` `files`. The authored sections above remain the template-render sources; their template tokens are intentional and hydrated from generated manuscript variables.

@@ -19,5 +19,5 @@ keywords:
   - deterministic reproducible research
 license: MIT
 repository-code: "https://github.com/docxology/bond-the_man_with_the_golden_gun"
-version: 0.1.0
+version: "0.1.0"
 date-released: "2026-08-04"

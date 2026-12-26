@@ -1,31 +1,24 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "the_man_with_the_golden_gun",
-  "identifier": "the_man_with_the_golden_gun",
-  "description": "PROJECT BOND film package for The Man with the Golden Gun (1974), mission codename SOLEX. Deterministic mission software for solar concentration yield, funhouse lair escape topology, and assassin duel/bounty scheduling, adapted to the frozen bond-api MissionProvider protocol.",
-  "codeRepository": "https://github.com/docxology/bond-the_man_with_the_golden_gun",
-  "license": "https://spdx.org/licenses/MIT",
-  "version": "0.1.0",
-  "programmingLanguage": {
-    "@type": "ComputerLanguage",
-    "name": "Python",
-    "url": "https://www.python.org/"
-  },
-  "runtimePlatform": "Python 3",
   "author": [
     {
       "@type": "Person",
-      "givenName": "Daniel Ari",
-      "familyName": "Friedman",
-      "email": "daniel@activeinference.institute",
       "affiliation": {
         "@type": "Organization",
         "name": "Active Inference Institute"
       },
+      "email": "daniel@activeinference.institute",
+      "familyName": "Friedman",
+      "givenName": "Daniel Ari",
       "identifier": "https://orcid.org/0000-0001-6232-9096"
     }
   ],
+  "codeRepository": "https://github.com/docxology/bond-the_man_with_the_golden_gun",
+  "dateCreated": "2026-08-04",
+  "dateModified": "2026-08-04",
+  "description": "PROJECT BOND film package for The Man with the Golden Gun (1974), mission codename SOLEX. Deterministic mission software for solar concentration yield, funhouse lair escape topology, and assassin duel/bounty scheduling, adapted to the frozen bond-api MissionProvider protocol.",
+  "identifier": "the_man_with_the_golden_gun",
   "keywords": [
     "solar concentration",
     "graph escape topology",
@@ -33,6 +26,13 @@
     "deterministic reproducible research",
     "PROJECT BOND"
   ],
-  "dateCreated": "2026-08-04",
-  "dateModified": "2026-08-04"
+  "license": "MIT",
+  "name": "the_man_with_the_golden_gun",
+  "programmingLanguage": {
+    "@type": "ComputerLanguage",
+    "name": "Python",
+    "url": "https://www.python.org/"
+  },
+  "runtimePlatform": "Python 3",
+  "version": "0.1.0"
 }

@@ -91,7 +91,7 @@ DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs/manuscript" / "config.yaml"
 #: Fixed build timestamp for byte-deterministic outputs (no wall-clock).
 DEFAULT_TIMESTAMP = "2026-08-04T00:00:00Z"
 
-#: Mirror-area budget (m^2) used for the reported greedy-allocation example.
+#: Mirror-area budget (m^2) used for the reported whole-mirror selection.
 #: Smaller than the 300 m^2 field so the allocation actually has to choose.
 MIRROR_BUDGET_M2 = 200.0
 

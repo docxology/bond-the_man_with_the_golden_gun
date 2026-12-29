@@ -40,8 +40,8 @@ irradiance used for the headline yield is {{SOLEX_DNI}} W/m².
 
 The mirror-budget allocation experiment offers the same
 {{SOLEX_NUM_MIRRORS}}-mirror candidate set under an area budget of
-{{SOLEX_BUDGET_M2}} m² — deliberately smaller than the field, so the greedy
-allocator must actually choose.
+{{SOLEX_BUDGET_M2}} m². The budget is smaller than the field, so the
+allocator must choose a subset.
 
 ## Solar site and day
 

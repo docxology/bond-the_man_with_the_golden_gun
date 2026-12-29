@@ -11,7 +11,7 @@ agent:
 
 1. **Solar concentration yield** — a heliostat-field model that converts a
    mirror array's area and reflectivity into optical power and thermal heat
-   output, and allocates a mirror-area budget to the highest-yield mirrors.
+   output, and selects a maximum-yield set of whole mirrors within an area budget.
 2. **Solar tracking & daily insolation** — the sun-geometry layer: declination,
    daylight window, and the Duffie–Beckman clear-sky daily energy the field
    concentrates.

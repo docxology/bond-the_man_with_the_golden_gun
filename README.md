@@ -52,7 +52,7 @@ Six pure domain modules (standard library only — no `bond_api`, no
 
 | Module | What it computes |
 | --- | --- |
-| `solar_concentration.py` | Mirror-field optical power, thermal output, receiver concentration ratio, and greedy allocation of a mirror-area budget to the highest-reflectivity mirrors |
+| `solar_concentration.py` | Mirror-field optical power, thermal output, receiver concentration ratio, and whole-mirror selection that maximises reflectivity-weighted area within a budget |
 | `solar_tracking.py` | Spencer declination and equation of time, solar elevation/azimuth, the daylight window, Duffie–Beckman daily extraterrestrial and clear-sky insolation, field daily energy, and the sunrise-to-sunset beam-flux profile |
 | `lair_topology.py` | The lair as an undirected graph: BFS shortest escape route, reachability, Hopcroft–Tarjan cut vertices, and the exact entry→exit bottleneck rooms (by removal and re-test) |
 | `lair_flows.py` | Edmonds–Karp max flow (edge connectivity), the minimum cut of mirror walls, decomposition into explicit edge-disjoint routes, and Dijkstra cost-aware cheapest escape |

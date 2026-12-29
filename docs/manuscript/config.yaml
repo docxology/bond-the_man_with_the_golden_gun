@@ -40,7 +40,7 @@ mission:
     - "schedule unit-time deadline bounty contracts (max profit)"
   seed: 3
   design: >-
-    Spencer/Duffie-Beckman solar geometry; greedy mirror-budget allocation;
+    Spencer/Duffie-Beckman solar geometry and whole-mirror knapsack allocation,
     BFS escape routing with exact bottleneck removal; Edmonds-Karp max flow and
     min cut; Dijkstra cost-aware escape; weighted interval scheduling; deadline
     greedy with union-find.

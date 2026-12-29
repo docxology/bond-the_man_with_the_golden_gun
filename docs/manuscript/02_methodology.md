@@ -7,14 +7,14 @@ Each mirror $M_i$ contributes optical power $P_i = I \cdot A_i \cdot \rho_i
 $\rho_i$ its reflectivity, and $c$ an incidence factor (default 1). The field
 optical power is the sum; thermal output multiplies by an optical efficiency
 and a heat-transfer efficiency. The dimensionless concentration ratio at a
-receiver of area $A_r$ is $C = \sum_i A_i \rho_i / A_r$. Given an area budget,
-the highest-yield allocation is greedy: since yield-per-area is exactly
-reflectivity, taking mirrors in descending reflectivity is optimal. The
-implementation takes whole mirrors — a mirror is skipped when it does not fit
-the remaining budget rather than being partially installed — so it is the
-integral restriction of the fractional-knapsack greedy, and the budget can end
-under-spent. Ties break on larger area first, which fixes the order
-deterministically.
+receiver of area $A_r$ is $C = \sum_i A_i \rho_i / A_r$.
+
+The area budget applies to whole mirrors. A sparse knapsack table tracks the
+largest $\sum_i A_i \rho_i$ attainable at each retained area. For each mirror
+the table considers both including it and skipping it. Every future addition
+that fits a heavier choice also fits a lighter one. The table can discard the
+heavier choice if the lighter one has higher yield or wins a tie. Equal optima
+prefer higher reflectivity, then larger area, then earlier input order.
 
 The model is deliberately lumped: the chain is
 area × reflectivity × incidence × optical efficiency × heat-transfer

@@ -43,3 +43,13 @@ frozen `bond-api` `MissionProvider`, and `mission_cli.py`, which serializes
 phase output; those are the only two files in `src/` that import `bond_api`, so
 the scientific core stands alone. Start at
 [`architecture.md`](architecture.md).
+
+## SOLEX repository metadata
+
+The [Sidecar manifest](../.docxology/manifest.toml) identifies the standalone
+SOLEX repository. Its [plain lock](../.docxology/.sidecar-lock.toml) has no
+recipients or sealed files. The mission provider reads neither file.
+
+After installing the development dependencies, run
+`python -m pytest tests/test_sidecar.py -q` to check the repository identity
+and the contents of the metadata directory.

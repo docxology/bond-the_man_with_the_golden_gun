@@ -10,10 +10,10 @@ Measured on Python 3.15.2 (darwin) with
 
 | Metric | Value |
 | --- | --- |
-| Test count | 210 |
+| Test count | 215 |
 | Failures / errors / skips | 0 / 0 / 0 |
-| Statements (`src/`) | 1080 |
-| Branches (`src/`) | 342 |
+| Statements (`src/`) | 1102 |
+| Branches (`src/`) | 354 |
 | Line coverage (`src/`) | 100.00% |
 | Branch coverage (`src/`) | 100.00% |
 | Gate | `--cov-fail-under=90` (passing) |

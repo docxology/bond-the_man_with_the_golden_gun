@@ -1,7 +1,7 @@
 ---
 title: "Manuscript directory — the_man_with_the_golden_gun (SOLEX)"
 type: "manuscript_guide"
-version: "0.1.0"
+version: "2026.12.30"
 ---
 
 # Manuscript (`docs/manuscript/`)
@@ -13,8 +13,7 @@ never hand-authored in prose.
 
 ## Sections
 
-`preamble.md` (Pandoc metadata — one title token, hydrated and gated like any
-other source), then the numbered set: `00_abstract`, `01_introduction`,
+`preamble.md` (Pandoc metadata checked against `config.yaml` and the generated title), then the numbered set: `00_abstract`, `01_introduction`,
 `02_methodology`, `03_results`, `04_conclusion`, `05_experimental_setup`,
 `06_reproducibility`, `07_scope_and_related_work`, `08_appendix`,
 `99_references`. Inputs live in `config.yaml` and `references.bib`.

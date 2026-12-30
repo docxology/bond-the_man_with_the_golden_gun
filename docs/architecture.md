@@ -204,7 +204,7 @@ Unresolved placeholders are left verbatim so the gate can see them.
 of the YAML files that restate it: `DOMAIN_MODULES`, the mission codename, the
 claim-recomputation registry, and `verify_claim_ledger` /
 `verify_experiment_plan` / `verify_domain_profile`. Every value in
-`data/claim_ledger.yaml`, `experiment_plan.yaml` and `domain_profile.yaml` is
+`data/claim_ledger.yaml`, `data/experiment_plan.yaml` and `data/domain_profile.yaml` is
 recomputed here from the domain models and compared, including both directions
 of the claim set (no unrecomputed claim, no orphaned recomputation) and the
 existence of each claim's cited evidence symbol and test file. The ledger runs

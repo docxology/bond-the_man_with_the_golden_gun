@@ -9,7 +9,7 @@ concerns. See also [`README.md`](README.md) (token and figure pipeline) and
 
 | File | Holds |
 | --- | --- |
-| `preamble.md` | Pandoc document metadata only — not a numbered section, but it carries the title token, so it *is* hydrated and *is* token-gated |
+| `preamble.md` | Pandoc metadata read directly by Template. Match the configuration and generated title. Keep this file in the hydration and token checks. |
 | `00_abstract.md` | The dossier in one page, with headline results as tokens |
 | `01_introduction.md` | The three film premises restated as computational problems |
 | `02_methodology.md` | The algorithms and why each is exact, with citations |

@@ -31,8 +31,8 @@ from the_man_with_the_golden_gun.declarations import (
 from the_man_with_the_golden_gun.figures import FIGURES
 
 LEDGER_PATH = PACKAGE_ROOT / "data" / "claim_ledger.yaml"
-PLAN_PATH = PACKAGE_ROOT / "experiment_plan.yaml"
-PROFILE_PATH = PACKAGE_ROOT / "domain_profile.yaml"
+PLAN_PATH = PACKAGE_ROOT / "data" / "experiment_plan.yaml"
+PROFILE_PATH = PACKAGE_ROOT / "data" / "domain_profile.yaml"
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -132,6 +132,17 @@ def test_claim_ledger_structural_failures(tmp_path) -> None:  # type: ignore[no-
 
 
 def test_live_experiment_plan_matches_the_code() -> None:
+    model = _load(PLAN_PATH)
+    reader = _load(PACKAGE_ROOT / "experiment_plan.yaml")
+    assert [row["name"] for row in reader["conditions"]] == list(DOMAIN_MODULES)
+    assert reader["baselines"] == [model["baseline"]["description"]]
+    assert reader["ablations"] == [model["ablation"]["description"]]
+    assert {tag.removeprefix("fig:") for tag in reader["expected_figures"]} == {
+        Path(name).stem for name in model["expected_figures"]
+    }
+    profile = _load(PACKAGE_ROOT / "domain_profile.yaml")
+    assert profile["artifact_expectations"] == _load(PROFILE_PATH)["artifact_expectations"]["script_artifacts"]
+    assert profile["benchmark_rubric"]["coverage_fail_under"] == _coverage_gate()
     checked = verify_experiment_plan()
     assert "experiment.concepts" in checked and "expected_figures" in checked
 

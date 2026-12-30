@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "the_man_with_the_golden_gun"
-version = "0.1.0"
+version = "2026.12.30"
 license = {text = "MIT"}
 description = "The Man with the Golden Gun (1974) — SOLEX: solar concentration, lair escape topology, and duel/bounty scheduling"
 authors = [
@@ -25,6 +25,9 @@ dependencies = [
 
 [tool.uv.sources]
 bond-api = { path = "../bond-api" }
+
+[project.urls]
+Repository = "https://github.com/docxology/bond-the_man_with_the_golden_gun"
 
 [project.optional-dependencies]
 dev = [

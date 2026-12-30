@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [2026.12.30] (planned)
+
+### Changed
+
+- Use calendar versions for development and keep the original manuscript date.
+- Separate the Template review plan from the full native declarations in `data/`.
+- Refresh the API reference and check the development version against the citation and catalog records.
+
 ### Fixed
 
 - Solve the whole-mirror budget problem with a sparse knapsack table. The

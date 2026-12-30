@@ -83,8 +83,7 @@ __all__ = [
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 
 #: Manuscript files hydrated by :func:`write_resolved_tree` and scanned by the
-#: live token gate: the numbered sections plus the Pandoc preamble, which also
-#: carries a ``{{TOKEN}}`` in its front matter.
+#: live token gate: the numbered sections plus the Pandoc preamble.
 MANUSCRIPT_SOURCE_GLOBS: tuple[str, ...] = ("[0-9]*.md", "preamble.md")
 DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs/manuscript" / "config.yaml"
 

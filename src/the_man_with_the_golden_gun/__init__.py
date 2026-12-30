@@ -92,7 +92,7 @@ from .solar_tracking import (
     sun_position,
 )
 
-__version__ = "0.1.0"
+__version__ = "2026.12.30"
 
 __all__ = [
     "__version__",

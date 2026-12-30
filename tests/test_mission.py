@@ -36,7 +36,7 @@ def test_identity() -> None:
     provider = MissionProvider()
     assert provider.film == FILM == "the_man_with_the_golden_gun"
     assert provider.brief().codename == CODENAME == "SOLEX"
-    assert mission_id() == {"film": FILM, "codename": CODENAME, "version": "0.1.0"}
+    assert mission_id() == {"film": FILM, "codename": CODENAME, "version": "2026.12.30"}
 
 
 def test_codename_constant_is_bound_to_the_pure_layer() -> None:

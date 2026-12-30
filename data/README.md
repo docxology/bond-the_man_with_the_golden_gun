@@ -30,7 +30,12 @@ fails if the ledger and the code have drifted apart.
 ## What is not here
 
 No datasets, no fixtures, no generated output. The canonical inputs are declared under
-`canonical_inputs` in `experiment_plan.yaml` at the repository root; generated artifacts are written
+`canonical_inputs` in the adjacent `experiment_plan.yaml`; generated artifacts are written
 under the ignored `output/`; prose figures belong in `manuscript/`. The rules that govern all of this
 are in [the root guide](../AGENTS.md), and the layer contract is in
 [`../docs/architecture.md`](../docs/architecture.md).
+
+The full [experiment plan](experiment_plan.yaml) and [domain profile](domain_profile.yaml)
+preserve the model inputs, measurements and validation rules. Keep the root
+Template files aligned with these declarations when changing a fixture or a figure.
+The software coverage gate evaluates the package independently of model outcomes.

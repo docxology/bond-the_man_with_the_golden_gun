@@ -20,7 +20,7 @@ coverage gate on `src/`.
 | mission codename | SOLEX |
 | package slug | `the_man_with_the_golden_gun` |
 | protocol | frozen `bond-api` (`MissionProvider`) — implemented in `src/the_man_with_the_golden_gun/mission.py` |
-| version | 0.1.0 |
+| version | 2026.12.30 |
 
 ## Layer contract
 
@@ -88,8 +88,8 @@ Five gates hold this in place:
   file must exist, and the ledger's claim set must equal the recomputation
   registry in both directions. Runs during token generation, because the config
   declares the ledger path.
-* `tests/test_declarations.py` — `experiment_plan.yaml` and
-  `domain_profile.yaml` are checked against `DOMAIN_MODULES`, the `FIGURES`
+* `tests/test_declarations.py` — `data/experiment_plan.yaml` and
+  `data/domain_profile.yaml` are checked against `DOMAIN_MODULES`, the `FIGURES`
   registry, the canonical inputs, the ledger claim ids, and the coverage gate.
 * `tests/test_mission.py::test_manuscript_config_objectives_match_the_brief` —
   the config's mission objectives must equal the provider's brief verbatim
@@ -181,3 +181,8 @@ fields because there is no Zenodo deposit and no archived release.
   constraints and the gate checklist.
 * BOND suite skill: `bond-suite-package-development` (guardrails plus the frozen
   protocol reference at `references/bond-api-phase1.md`).
+
+## Repository safeguards
+
+Never commit secrets, force-push, move tags, bypass failing checks or
+hand-edit generated files. Use the package generators and verification steps.

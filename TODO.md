@@ -21,23 +21,9 @@ git log and in the shipped code.
 
 Claims not currently bound by a test that can fail.
 
-**V1 — `preamble.md`'s metadata duplicates `config.yaml` with nothing checking
-agreement.**
-`docs/manuscript/preamble.md` asserts "Metadata here must agree with
-`manuscript/config.yaml`". Only `title` is a token (`BOND_TITLE`, gated).
-Everything else is a hand-typed second copy: `subtitle`, `date`, the author
-block and `keywords` (which are also not identical sets today — the preamble
-omits "thermal yield", "solar position algorithms" and "bottleneck analysis").
-Change one and the render and the token generator silently disagree.
-*Done when:* a test in `tests/test_manuscript_variables.py` parses
-`preamble.md`'s YAML front matter and asserts each duplicated field equals its
-`config.yaml` counterpart — or the fields become tokens — with a positive
-control that tampers with a copy in `tmp_path` and asserts red.
-*Command:* `uv run pytest tests/test_manuscript_variables.py -k preamble -v`
-
 **V2 — The zero-mock claim is policy, not a gate.**
 `docs/manuscript/config.yaml` declares `gates.mock_frameworks_allowed: 0` under
-a comment reading "Enforced quality gates", `domain_profile.yaml` declares
+a comment reading "Enforced quality gates", `data/domain_profile.yaml` declares
 `review_gates.zero_mock_tests: true`, and `README.md` / `AGENTS.md` state it as
 a rule. No test scans `tests/` for `unittest.mock`, `MagicMock`, `mocker.patch`
 or `monkeypatch`. `declarations.verify_domain_profile` checks only `project`,
@@ -54,7 +40,7 @@ pass vacuously.
 **V3 — The coverage floor has a third, unbound copy.**
 `declarations.verify_domain_profile(coverage_gate=...)`
 (`src/the_man_with_the_golden_gun/declarations.py`, driven by
-`tests/test_declarations.py`) cross-checks `domain_profile.yaml` against
+`tests/test_declarations.py`) cross-checks `data/domain_profile.yaml` against
 `docs/manuscript/config.yaml` `gates.coverage_fail_under`. The number that
 actually gates the suite is `[tool.coverage.report] fail_under` in
 `pyproject.toml`, and nothing binds it to either. Drop it to 50 and every
@@ -210,11 +196,11 @@ Accepted and out of scope. Recorded so they are not re-litigated.
 * **`__init__.py` excluded from coverage** (`pyproject.toml`). It is 161
   lines of re-exports; the exclusion is why "100.00%" covers eleven modules
   rather than twelve (`docs/_generated/COUNTS.md`).
-* **`experiment_plan.yaml`'s `baseline` and `ablation` blocks are free prose and
+* **`data/experiment_plan.yaml`'s `baseline` and `ablation` blocks are free prose and
   deliberately unchecked** (`declarations.py` `_EXPERIMENT_PLAN_KEYS`). The
   unknown-top-level-key guard means the unchecked surface cannot widen silently.
 * **`review_gates` booleans other than the coverage floor are policy statements,
-  not machine-checked facts** — `domain_profile.yaml` says so explicitly.
+  not machine-checked facts** — `data/domain_profile.yaml` says so explicitly.
   V2 above proposes closing one of them (`zero_mock_tests`); the rest
   (`deterministic`, `git_clean_after_commit`) stay policy. `no_remote_push` is
   `false`: the suite copy is local-only, but this mirror is published.
@@ -223,9 +209,9 @@ Accepted and out of scope. Recorded so they are not re-litigated.
   It is now true — `verify_declared_experiment` enumerates the leaf keys present
   and raises on any it cannot recompute (`docs/manuscript/config.yaml`,
   `declarations.experiment_expectations`). The honest residual scope: this
-  covers the `experiment:` block only. `paper:`, `authors:`, `publication:`,
-  `keywords:`, `metadata:` and `gates:` in the same file are not recomputed
-  against anything — see V1 and V3 for the two places that matters.
+  covers the `experiment:` block only. Separate tests compare the shared
+  paper, author and keyword metadata in the preamble with `config.yaml`.
+  Other fields still need their own checks (see V3).
 
 ## Verification
 

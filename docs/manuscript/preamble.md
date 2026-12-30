@@ -1,5 +1,5 @@
 ---
-title: "{{BOND_TITLE}}"
+title: "The Man with the Golden Gun: SOLEX — Special-Agent Mission Software"
 subtitle: "Heliostat Yield and Solar Tracking, Funhouse Lair Escape Topology and Flow Analysis, and Duel/Deadline Bounty Scheduling"
 author:
   - name: "Daniel Ari Friedman"
@@ -27,8 +27,11 @@ tblPrefix: ["Table", "Tables"]
 keywords:
   - solar concentration
   - heliostat field
+  - thermal yield
+  - solar position algorithms
   - clear-sky insolation
   - graph escape topology
+  - bottleneck analysis
   - maximum flow and minimum cut
   - weighted interval scheduling
   - deadline scheduling
@@ -39,12 +42,11 @@ keywords:
 <!--
 PROJECT BOND · the_man_with_the_golden_gun (mission SOLEX) — Pandoc preamble.
 
-This file carries document metadata only, so it is not a numbered section — but
-it does carry a token, so it IS hydrated and IS gated. `manuscript_sources()`
-returns the numbered sections plus this file; `write_resolved_tree` hydrates
-every file it returns into `output/manuscript/`, and the live token gate scans
-the same set. Before that was fixed, the title token above was hydrated by
-nothing and scanned by nothing, and would have rendered as literal braces.
+Pandoc and Template both consume the metadata. Template refreshes this file
+from source after manuscript hydration. The front matter must therefore work
+directly from disk. The preamble test compares the title, subtitle, date,
+authors and keywords with config.yaml and checks the generated title too.
+The preamble remains in the native hydration and token checks.
 
 Section order for a combined render:
 
@@ -60,6 +62,6 @@ Section order for a combined render:
     08_appendix.md
     99_references.md
 
-Metadata here must agree with `manuscript/config.yaml`; `config.yaml` is the
+Metadata here must agree with `docs/manuscript/config.yaml`; `config.yaml` is the
 source of truth for the token generator, this file for the Pandoc render.
 -->

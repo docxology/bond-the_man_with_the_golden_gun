@@ -144,6 +144,8 @@ def test_gadgets_registration() -> None:
 def test_gadget_callable() -> None:
     registry = GadgetRegistry()
     register_gadgets(registry)
+    allocate = registry.lookup(FILM, "solar_optimal_allocation")
+    assert allocate(registry.lookup(FILM, "solar_field"), 140.0) == ("bravo", "charlie")
     max_bounty = registry.lookup(FILM, "duel_max_bounty")
     total, selected = max_bounty(registry.lookup(FILM, "duels"))
     assert total == 13.0

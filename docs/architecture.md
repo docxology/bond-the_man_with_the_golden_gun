@@ -53,11 +53,11 @@ producing a quietly wrong field.
 * `concentration_ratio` — flux concentration at the receiver aperture. The DNI
   factor cancels analytically, so the result is effective mirrored area per
   receiver area.
-* `optimal_mirror_allocation` — the budget problem. Yield per unit area is
-  exactly reflectivity, so descending reflectivity is the greedy order. The
-  implementation takes **whole** mirrors, skipping any that do not fit the
-  remaining budget, which is the integral restriction of the fractional
-  optimum and can leave the budget under-spent.
+* `optimal_mirror_allocation` solves the whole-mirror knapsack problem for
+  the `solar_optimal_allocation` gadget. It maximises reflectivity-weighted
+  area. The table retains only choices that improve on all lighter choices,
+  breaking ties by reflectivity, then area, then input order. Distinct subset
+  areas can make this exact calculation exponential in the number of mirrors.
 * `solex_yield` — a JSON-serialisable record of the canonical field, consumed
   by the mission outcome.
 

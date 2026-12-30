@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from itertools import combinations
+
 import pytest
 
 from the_man_with_the_golden_gun.solar_concentration import (
@@ -98,12 +100,43 @@ def test_concentration_ratio_validation() -> None:
 
 
 def test_optimal_allocation_exact_budget() -> None:
-    # budget = total area -> all mirrors chosen
-    chosen = optimal_mirror_allocation(SOLEX_FIELD, 300.0)
-    assert set(chosen) == {"alpha", "bravo", "charlie", "delta", "echo"}
-    # budget smaller than largest -> picks highest-reflectivity smaller mirror
-    chosen_partial = optimal_mirror_allocation(SOLEX_FIELD, 90.0)
-    assert "echo" not in chosen_partial or sum(m.area_m2 for m in SOLEX_FIELD if m.id in chosen_partial) <= 90.0
+    assert optimal_mirror_allocation(SOLEX_FIELD, 300.0) == tuple(m.id for m in SOLEX_FIELD)
+    assert optimal_mirror_allocation(SOLEX_FIELD, float("inf")) == tuple(m.id for m in SOLEX_FIELD)
+    assert optimal_mirror_allocation(SOLEX_FIELD, 90.0) == ("bravo", "echo")
+
+
+def test_optimal_allocation_can_skip_the_most_reflective_mirror() -> None:
+    # A reflectivity-first pass picks alpha + echo, worth only 97 weighted m².
+    chosen = optimal_mirror_allocation(SOLEX_FIELD, 140.0)
+    assert chosen == ("bravo", "charlie")
+    mirrors = tuple(m for m in SOLEX_FIELD if m.id in chosen)
+    assert sum(m.area_m2 for m in mirrors) == 140.0
+    assert field_optical_power(mirrors, dni=1.0) == pytest.approx(116.0)
+
+
+def test_optimal_allocation_matches_exhaustive_subsets() -> None:
+    subsets = [
+        (sum(m.area_m2 for m in subset), field_optical_power(subset, dni=1.0))
+        for size in range(len(SOLEX_FIELD) + 1)
+        for subset in combinations(SOLEX_FIELD, size)
+    ]
+    by_id = {m.id: m for m in SOLEX_FIELD}
+    for budget in range(1, 301):
+        chosen = optimal_mirror_allocation(SOLEX_FIELD, budget)
+        mirrors = tuple(by_id[name] for name in chosen)
+        assert len(set(chosen)) == len(chosen)
+        assert sum(m.area_m2 for m in mirrors) <= budget
+        expected = max(power for area, power in subsets if area <= budget)
+        assert field_optical_power(mirrors, dni=1.0) == pytest.approx(expected)
+
+
+def test_optimal_allocation_decimal_areas_and_ties() -> None:
+    small = Mirror("small", 0.1, 0.5)
+    first = Mirror("first", 0.2, 0.5)
+    second = Mirror("second", 0.2, 0.5)
+    assert optimal_mirror_allocation((small, first, second), 0.3) == ("first", "small")
+    assert optimal_mirror_allocation((small, first), 0.05) == ()
+    assert optimal_mirror_allocation((), 1.0) == ()
 
 
 def test_optimal_allocation_validation() -> None:
@@ -111,9 +144,7 @@ def test_optimal_allocation_validation() -> None:
         optimal_mirror_allocation(SOLEX_FIELD, 0.0)
 
 
-def test_optimal_allocation_exact_single_mirror_breaks() -> None:
-    # budget equals alpha's area exactly: after allocating it, remaining hits 0
-    # and the loop breaks before bravo.
+def test_optimal_allocation_exact_single_mirror() -> None:
     chosen = optimal_mirror_allocation(SOLEX_FIELD, 100.0)
     assert chosen == ("alpha",)
 

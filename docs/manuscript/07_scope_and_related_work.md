@@ -60,7 +60,7 @@ outputs checkable against textbook values rather than against themselves:
 
 | Module | Result implemented | Source |
 | --- | --- | --- |
-| `solar_concentration` | Lumped optical/thermal chain; fractional-knapsack greedy | [@duffie_beckman] |
+| `solar_concentration` | Lumped optical/thermal chain and whole-mirror knapsack allocation | [@duffie_beckman] |
 | `solar_tracking` | Spencer declination and equation of time; Duffie–Beckman daily insolation closed form | [@spencer; @duffie_beckman] |
 | `lair_topology` | BFS shortest path; Hopcroft–Tarjan cut vertices | [@cormen; @hopcroft_tarjan] |
 | `lair_flows` | Edmonds–Karp max flow; max-flow min-cut; Dijkstra | [@edmonds_karp; @ford_fulkerson; @dijkstra] |

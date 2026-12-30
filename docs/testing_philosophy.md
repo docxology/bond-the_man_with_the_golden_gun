@@ -66,10 +66,9 @@ A fixture that makes every gate pass by construction is worse than no fixture.
 * The **deadline book** over-subscribes its slots (5 contracts, 3 slots) so the
   scheduler must actually reject work. A book that fit entirely would pass with
   a scheduler that accepted everything.
-* The **mirror budget** (200 m² against a 300 m² field) is smaller than the
-  field so the allocator has to choose, and it is sized so the greedy skips two
-  mid-size mirrors and falls through to the smallest — behaviour a
-  take-everything implementation would not reproduce.
+* The **mirror budget** tests compare the allocator with exhaustive subset
+  enumeration on the canonical field. A 140 m² budget demonstrates why a
+  reflectivity-first pass can miss a better combination of whole mirrors.
 
 ## Positive controls: every gate must be able to fail
 

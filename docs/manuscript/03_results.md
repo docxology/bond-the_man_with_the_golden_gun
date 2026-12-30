@@ -12,13 +12,9 @@ thermal output of **{{SOLEX_HEAT_KW}} kW** at a concentration ratio of
 ![Thermal heat output versus direct normal irradiance for the canonical SOLEX field.](../../output/figures/solex_yield.png){#fig:solex_yield}
 
 Offered the same {{SOLEX_NUM_MIRRORS}} mirrors under an area budget of
-{{SOLEX_BUDGET_M2}} m², the greedy allocator installs
-**{{SOLEX_BUDGET_SELECTION}}**. The selection is instructive: after taking the
-two highest-reflectivity mirrors the remaining budget is too small for the next
-two candidates, so the allocator falls through to the smallest, lowest-quality
-mirror rather than leaving the budget idle. Whole mirrors cannot be split, so
-the budget finishes under-spent — the integral restriction of the fractional
-optimum, not a failure of the greedy.
+{{SOLEX_BUDGET_M2}} m², the allocator selects **{{SOLEX_BUDGET_SELECTION}}**.
+This subset maximises reflectivity-weighted area. The unused area is too
+small to accommodate any remaining mirror.
 
 ## Solar tracking & daily insolation
 

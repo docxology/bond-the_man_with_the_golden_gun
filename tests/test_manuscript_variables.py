@@ -229,7 +229,7 @@ def test_scheduler_comparison_tokens() -> None:
     assert variables["DUEL_NUM_SELECTED"] == variables["DUEL_NUM_EARLIEST_FINISH"] == "3"
     assert variables["DUEL_TOTAL_BOUNTY"] == "13.0"
     assert variables["DUEL_EARLIEST_FINISH_BOUNTY"] == "11.0"
-    # greedy mirror-budget allocation under a budget smaller than the field
+    # Whole-mirror allocation under a budget smaller than the field.
     assert variables["SOLEX_BUDGET_M2"] == "200"
     assert variables["SOLEX_BUDGET_SELECTION"] == "alpha, bravo, echo"
     assert variables["SOLEX_NUM_MIRRORS"] == "5"

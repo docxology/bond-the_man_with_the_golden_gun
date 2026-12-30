@@ -9,9 +9,9 @@ scheduling and unit-time deadline scheduling — all adapted to the frozen
 `MissionProvider` protocol through a single thin adapter.
 
 Three findings are worth carrying out of the dossier. First, the mirror field's
-thermal output tracks *effective* aperture rather than raw area: reflectivity,
-not square metres, is the quantity the greedy allocator spends its budget on,
-and the same asymmetry governs the daily energy figure. Second, escape
+thermal output tracks *effective* aperture. The allocator spends a budget
+in square metres to maximise reflectivity-weighted area, which also governs
+the daily energy figure. Second, escape
 redundancy and escape criticality are different measurements on the same lair —
 the {{LAIR_EXT_EDGE_CONNECTIVITY}} edge-disjoint routes of the extended
 funhouse mean no single wall is decisive, while the canonical lair's

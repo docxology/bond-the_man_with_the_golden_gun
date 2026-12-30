@@ -7,10 +7,9 @@ power captured and the resulting thermal (heat) output, quantifies the
 concentration ratio at the receiver, and solves the canonical resource problem
 of *allocating a mirror-area budget to the highest-yield mirrors*.
 
-Everything here is deterministic — fixed reflectivities, fixed geometry, and a
-greedy allocation that is provably optimal for the fractional budget problem
-(maximise total heat subject to an area budget when yield-per-area is exactly
-the reflectivity). No random draws and no wall-clock dependence.
+The budget problem is a 0/1 knapsack. Each mirror is either included in full
+or omitted. The objective is total reflectivity-weighted area, proportional
+to power at a common positive irradiance. All calculations are deterministic.
 
 Manual reference (film): the silent solar-array -> heat conversion that powers
 the Solex agitator. The numbers below are the canonical SOLEX field.
@@ -19,6 +18,7 @@ the Solex agitator. The numbers below are the canonical SOLEX field.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 
 __all__ = [
     "Mirror",
@@ -144,24 +144,51 @@ def optimal_mirror_allocation(
     budget_m2: float,
     dni: float = SOLEX_DNI,
 ) -> tuple[str, ...]:
-    """Greedily allocate an area budget to the highest-yield mirrors.
+    """Maximise total reflectivity-weighted area using whole mirrors.
 
-    Yield-per-area of a mirror is exactly its reflectivity, so the fractional
-    knapsack optimum is achieved by taking mirrors in descending reflectivity
-    (ties broken by larger area first) up to the area budget. Returns the
-    selected mirror ids in allocation order.
+    A common positive ``dni`` scales every choice equally. Return IDs in
+    descending reflectivity, then descending area, then input order. Equal
+    optima prefer the first mirror in that order where the selections differ.
+    The sparse knapsack table uses exact decimal input values. Its size can
+    grow exponentially for fields with many distinct subset areas.
     """
     _require(budget_m2 > 0, "budget_m2 must be positive")
-    ordered = sorted(candidates, key=lambda m: (m.reflectivity, m.area_m2), reverse=True)
-    selected: list[str] = []
-    remaining = budget_m2
-    for mirror in ordered:
-        if remaining <= 0:
-            break
-        if mirror.area_m2 <= remaining:
-            selected.append(mirror.id)
-            remaining -= mirror.area_m2
-    return tuple(selected)
+    ordered = sorted(
+        (m for m in candidates if m.area_m2 <= budget_m2),
+        key=lambda m: (m.reflectivity, m.area_m2),
+        reverse=True,
+    )
+    if budget_m2 == float("inf"):
+        return tuple(m.id for m in ordered)
+    budget = Fraction(str(budget_m2))
+    areas = [Fraction(str(m.area_m2)) for m in ordered]
+    if sum(areas) <= budget:
+        return tuple(m.id for m in ordered)
+
+    # Each area maps to (weighted area, selection mask). Higher bits encode
+    # earlier mirrors, so comparing pairs also settles equal-yield ties.
+    states = {Fraction(0): (Fraction(0), 0)}
+    for index, (mirror, area) in enumerate(zip(ordered, areas)):
+        gain = area * Fraction(str(mirror.reflectivity))
+        bit = 1 << (len(ordered) - index - 1)
+        choices = states.copy()
+        for used, (score, mask) in states.items():
+            total = used + area
+            if total <= budget:
+                candidate = (score + gain, mask | bit)
+                if total not in choices or candidate > choices[total]:
+                    choices[total] = candidate
+
+        # Any continuation of a dominated choice also fits the lighter one.
+        states = {}
+        best = (Fraction(-1), 0)
+        for used, choice in sorted(choices.items()):
+            if choice > best:
+                states[used] = choice
+                best = choice
+
+    _, selected = max(states.values())
+    return tuple(m.id for i, m in enumerate(ordered) if selected & (1 << (len(ordered) - i - 1)))
 
 
 def solex_heat_output_kw(optical_efficiency: float = 0.9, heat_transfer_efficiency: float = 0.85) -> float:

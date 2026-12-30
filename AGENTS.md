@@ -41,8 +41,8 @@ The orchestrator discovers the provider by slug
 ## Domain concepts
 
 * **Solar concentration yield** (`solar_concentration.py`) — field optical
-  power, thermal output, receiver concentration ratio, and greedy mirror-budget
-  allocation (whole mirrors, descending reflectivity).
+  power, thermal output, receiver concentration ratio, and exact whole-mirror
+  allocation under an area budget.
 * **Solar tracking and daily insolation** (`solar_tracking.py`) — Spencer
   declination and equation of time, elevation/azimuth, daylight window,
   Duffie–Beckman daily extraterrestrial and clear-sky insolation, field daily

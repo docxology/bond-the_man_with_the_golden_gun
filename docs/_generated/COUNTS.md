@@ -10,7 +10,7 @@ Measured on Python 3.15.2 (darwin) with
 
 | Metric | Value |
 | --- | --- |
-| Test count | 215 |
+| Test count | 217 |
 | Failures / errors / skips | 0 / 0 / 0 |
 | Statements (`src/`) | 1102 |
 | Branches (`src/`) | 354 |
@@ -18,7 +18,7 @@ Measured on Python 3.15.2 (darwin) with
 | Branch coverage (`src/`) | 100.00% |
 | Gate | `--cov-fail-under=90` (passing) |
 | Mock-framework uses | 0 |
-| Test modules | 12 |
+| Test modules | 13 |
 
 Per-module coverage is 100.00% for all eleven measured source modules
 (`deadline_scheduler`, `declarations`, `duel_scheduler`, `figures`,

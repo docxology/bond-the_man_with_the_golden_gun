@@ -16,7 +16,7 @@
   ],
   "codeRepository": "https://github.com/docxology/bond-the_man_with_the_golden_gun",
   "dateCreated": "2026-08-04",
-  "dateModified": "2026-08-04",
+  "dateModified": "2026-12-30",
   "description": "PROJECT BOND film package for The Man with the Golden Gun (1974), mission codename SOLEX. Deterministic mission software for solar concentration yield, funhouse lair escape topology, and assassin duel/bounty scheduling, adapted to the frozen bond-api MissionProvider protocol.",
   "identifier": "the_man_with_the_golden_gun",
   "keywords": [
@@ -34,5 +34,5 @@
     "url": "https://www.python.org/"
   },
   "runtimePlatform": "Python 3",
-  "version": "0.1.0"
+  "version": "2026.12.30"
 }

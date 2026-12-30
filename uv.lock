@@ -965,7 +965,7 @@ wheels = [
 
 [[package]]
 name = "the-man-with-the-golden-gun"
-version = "0.1.0"
+version = "2026.12.30"
 source = { editable = "." }
 dependencies = [
     { name = "bond-api" },

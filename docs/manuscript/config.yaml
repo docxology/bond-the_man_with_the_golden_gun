@@ -2,7 +2,7 @@
 # PROJECT BOND · the_man_with_the_golden_gun — SOLEX mission manuscript config
 # ----------------------------------------------------------------------------
 # The Man with the Golden Gun (1974) · mission codename SOLEX.
-# Manuscript {{TOKEN}} metrics are hydrated from this file + the deterministic
+# Manuscript metrics are hydrated from this file + the deterministic
 # domain models (src/the_man_with_the_golden_gun/manuscript_variables.py) —
 # never hand-authored in prose. Published mirror; no archived deposit.
 # ============================================================================
@@ -10,7 +10,7 @@
 paper:
   title: "The Man with the Golden Gun: SOLEX — Special-Agent Mission Software"
   subtitle: "Heliostat Yield and Solar Tracking, Funhouse Lair Escape Topology and Flow Analysis, and Duel/Deadline Bounty Scheduling"
-  version: "0.1.0"
+  version: "2026.12.30"
   date: "2026-08-04"
 
 authors:
@@ -21,6 +21,8 @@ authors:
     corresponding: true
 
 publication:
+  release_status: "unreleased"
+  intended_version: "2026.12.30"
   # No archived deposit: DOI fields are intentionally omitted.
   journal: "PROJECT BOND — film mission dossiers"
   year: "2026"
@@ -65,7 +67,7 @@ metadata:
 
 # Enforced quality gates. `coverage_fail_under` is the number passed to
 # `pytest --cov-fail-under` and is injected into the manuscript as
-# {{COVERAGE_GATE_PCT}} so no section quotes a coverage threshold by hand.
+# the COVERAGE_GATE_PCT token so no section quotes a coverage threshold by hand.
 gates:
   coverage_fail_under: 90
   mock_frameworks_allowed: 0

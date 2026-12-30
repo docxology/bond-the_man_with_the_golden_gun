@@ -60,7 +60,7 @@ Six pure domain modules (standard library only — no `bond_api`, no
 | `deadline_scheduler.py` | Unit-time bounty contracts with deadlines: one matroid greedy with a path-compressed union–find slot lookup, viewed as both a maximum profit and a slot assignment |
 | `mission.py` | The protocol adapter: implements the frozen `MissionProvider`, registers the film's gadgets, and imports `bond_api` |
 | `manuscript_variables.py` | Token hydration from `docs/manuscript/config.yaml` plus live domain calls, and the config-versus-code cross-check that raises on drift (including on a declared key it cannot verify) |
-| `declarations.py` | Recomputes every claim in `data/claim_ledger.yaml` and every declaration in `experiment_plan.yaml` / `domain_profile.yaml` from the models, and raises on disagreement |
+| `declarations.py` | Recomputes every claim in `data/claim_ledger.yaml` and every declaration in `data/experiment_plan.yaml` / `data/domain_profile.yaml` from the models, and raises on disagreement |
 | `figures.py` | The four deterministic concept figures and the `FIGURES` registry binding them to the manuscript |
 | `mission_cli.py` | Renders one lifecycle phase (or all five) as deterministic JSON; the second and only other `src/` module importing `bond_api` |
 

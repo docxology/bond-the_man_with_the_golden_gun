@@ -97,8 +97,8 @@ canonical section set is `00_abstract`, `01_introduction`, `02_methodology`,
   config too or the build will raise. Adding a key to the `experiment` block
   also means adding its recomputation to `declarations.experiment_expectations()`
   — an unverifiable declaration raises rather than passing.
-* The same holds for `data/claim_ledger.yaml`, `experiment_plan.yaml`, and
-  `domain_profile.yaml`: they are checked restatements, not notes. A new claim
+* The same holds for `data/claim_ledger.yaml`, `data/experiment_plan.yaml`, and
+  `data/domain_profile.yaml`: they are checked restatements, not notes. A new claim
   needs an entry in `declarations.CLAIM_RECOMPUTERS`; a new module or figure
   must land in the overlays or `tests/test_declarations.py` goes red.
 

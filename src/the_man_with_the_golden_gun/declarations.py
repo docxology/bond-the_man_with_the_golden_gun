@@ -115,8 +115,8 @@ DATA_ARTIFACTS: tuple[str, ...] = (
 )
 
 DEFAULT_CLAIM_LEDGER_PATH = PACKAGE_ROOT / "data" / "claim_ledger.yaml"
-DEFAULT_EXPERIMENT_PLAN_PATH = PACKAGE_ROOT / "experiment_plan.yaml"
-DEFAULT_DOMAIN_PROFILE_PATH = PACKAGE_ROOT / "domain_profile.yaml"
+DEFAULT_EXPERIMENT_PLAN_PATH = PACKAGE_ROOT / "data" / "experiment_plan.yaml"
+DEFAULT_DOMAIN_PROFILE_PATH = PACKAGE_ROOT / "data" / "domain_profile.yaml"
 
 _SYMBOL_DEFINITION = "^(?:def\\s+|class\\s+)?{symbol}\\b"
 

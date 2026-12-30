@@ -31,8 +31,10 @@ is $D = (2/15)\arccos(-\tan\varphi\tan\delta)$ hours from the sunrise hour
 angle. For a fixed site and day the daily extraterrestrial irradiation on a
 horizontal plane is the Duffie–Beckman closed form
 
-$$H_0 = \frac{24}{\pi} G_{sc}\left[1 + 0.033\cos\frac{2\pi d}{365}\right]
-\left(\cos\varphi\cos\delta\sin\omega_s + \omega_s\sin\varphi\sin\delta\right),$$
+$$
+H_0 = \frac{24}{\pi} G_{sc}\left[1 + 0.033\cos\frac{2\pi d}{365}\right]
+\left(\cos\varphi\cos\delta\sin\omega_s + \omega_s\sin\varphi\sin\delta\right),
+$$
 
 with $G_{sc}$ the solar constant and $\omega_s$ the sunrise hour angle in
 radians [@duffie_beckman]; a clearness factor $\kappa$ converts it to a

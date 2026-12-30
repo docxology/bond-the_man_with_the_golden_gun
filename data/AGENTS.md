@@ -30,3 +30,8 @@ ledger's arithmetic is never the fix.
 Datasets and fixtures (declared under `canonical_inputs` in `experiment_plan.yaml`), generated
 artifacts (the ignored `output/`), and prose figures (`manuscript/`). This directory is curated input
 that the code verifies — not a place to park anything a script happens to need.
+
+The full [experiment plan](experiment_plan.yaml) and [domain profile](domain_profile.yaml)
+preserve the model inputs, measurements and validation rules. Keep the root
+Template files aligned with these declarations when changing a fixture or a figure.
+The software coverage gate evaluates the package independently of model outcomes.

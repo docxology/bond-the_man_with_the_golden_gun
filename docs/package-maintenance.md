@@ -1,6 +1,6 @@
 # Maintain the the_man_with_the_golden_gun package
 
-The distribution at this revision is `the_man_with_the_golden_gun` 0.1.0, with
+The distribution at this revision is `the_man_with_the_golden_gun` 2026.12.30, with
 Python compatibility `>=3.11`. This checkout selects Python 3.15 in [`.python-version`](../.python-version).
 [Project metadata](../pyproject.toml) declares the package and compatibility.
 [The lockfile](../uv.lock) records resolved dependency versions and sources.
@@ -36,3 +36,11 @@ metadata file does not establish that a release has been deposited.
 For a documentation review, run `git diff --check` and verify the relative
 links added by the change against the tracked checkout. These checks
 provide evidence about the documentation and package records.
+
+## Validation inputs
+
+Use the default paths for `verify_experiment_plan()` and `verify_domain_profile()`.
+Callers passing explicit paths should select the [model plan](../data/experiment_plan.yaml)
+and [domain profile](../data/domain_profile.yaml). The root files use Template's
+review format. Native verification still checks the complete model declarations,
+including unexpected keys, registered claims and generated file names.

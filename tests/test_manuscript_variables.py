@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import copy
+import json
 import re
+import tomllib
+from pathlib import Path
 from typing import Any
 
 import pytest
 import yaml
 
+from the_man_with_the_golden_gun import __version__
 from the_man_with_the_golden_gun.manuscript_variables import (
     DEFAULT_TIMESTAMP,
     DOMAIN_MODULES,
@@ -27,7 +31,21 @@ from the_man_with_the_golden_gun.manuscript_variables import (
 def test_load_config() -> None:
     config = load_manuscript_config()
     assert config["mission"]["codename"] == "SOLEX"
-    assert config["paper"]["version"] == "0.1.0"
+    assert config["paper"]["version"] == "2026.12.30"
+    root = PACKAGE_ROOT
+    record = tomllib.loads((root / "pyproject.toml").read_text())["project"]
+    version = record["version"]
+    assert version == __version__ == config["paper"]["version"] == "2026.12.30"
+    assert config["publication"]["release_status"] == "unreleased"
+    assert config["publication"]["intended_version"] == version
+    assert config["paper"]["date"] == "2026-08-04"
+    citation = yaml.safe_load((root / "CITATION.cff").read_text())
+    assert citation["version"] == version
+    assert "date-released" not in citation
+    for filename in ("codemeta.json", ".zenodo.json"):
+        assert json.loads((root / filename).read_text())["version"] == version
+    assert json.loads((root / ".zenodo.json").read_text())["access_right"] == "restricted"
+    assert f"## [{version}] (planned)" in (root / "CHANGELOG.md").read_text()
 
 
 def test_load_config_missing(tmp_path) -> None:  # type: ignore[no-untyped-def]
@@ -154,13 +172,36 @@ def test_write_resolved_tree(tmp_path) -> None:  # type: ignore[no-untyped-def]
 _TOKEN_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 
 
-def test_manuscript_sources_cover_the_preamble() -> None:
+def _check_preamble(path: Path) -> None:
+    config = load_manuscript_config()
+    text = path.read_text(encoding="utf-8")
+    header = yaml.safe_load(text.split("---", 2)[1])
+    for field in ("title", "subtitle", "date"):
+        assert header[field] == config["paper"][field], field
+    assert header["title"] == generate_variables()["BOND_TITLE"]
+    assert header["keywords"] == config["keywords"]
+    assert header["author"] == [
+        {field: value for field, value in author.items() if field != "corresponding"} for author in config["authors"]
+    ]
+
+
+def test_manuscript_sources_cover_the_preamble(tmp_path: Path) -> None:
     """The hydrated set is the scanned set, and it includes the preamble."""
     names = [p.name for p in manuscript_sources()]
     assert "preamble.md" in names
     assert "00_abstract.md" in names
     # editing guides are not manuscript sources
     assert "README.md" not in names and "AGENTS.md" not in names
+
+    source = PACKAGE_ROOT / "docs/manuscript/preamble.md"
+    _check_preamble(source)
+    header = yaml.safe_load(source.read_text(encoding="utf-8").split("---", 2)[1])
+    altered = tmp_path / "preamble.md"
+    for field in ("title", "subtitle", "date", "author", "keywords"):
+        changed = {**header, field: "stale"}
+        altered.write_text("---\n" + yaml.safe_dump(changed) + "---\n", encoding="utf-8")
+        with pytest.raises(AssertionError):
+            _check_preamble(altered)
 
 
 def test_all_manuscript_tokens_are_generated() -> None:
@@ -179,7 +220,7 @@ def test_all_manuscript_tokens_are_generated() -> None:
             key = token[2:-2]
             assert key in variables, f"{section.name}: {token} not generated"
             seen.add(key)
-    # the preamble's own token is really in the scanned set
+    # The abstract title must stay in the scanned set.
     assert "BOND_TITLE" in seen
 
 
@@ -214,7 +255,7 @@ def test_derived_surface_tokens() -> None:
     assert variables["DOMAIN_MODULE_LIST"].split(", ") == [f"{m}.py" for m in DOMAIN_MODULES]
     assert variables["NUM_FIGURES"] == "4"
     assert variables["COVERAGE_GATE_PCT"] == "90"
-    assert variables["PACKAGE_VERSION"] == "0.1.0"
+    assert variables["PACKAGE_VERSION"] == "2026.12.30"
     assert variables["MISSION_SEED"] == "3"
     # every declared domain module really exists on disk
     for module in DOMAIN_MODULES:
